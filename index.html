@@ -1,0 +1,3264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIAKAD & LMS Dosen - Ma'had Aly As-Sunnah Makassar</title>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0f5132;
+    --primary-dark: #093621;
+    --primary-light: #e8f5ee;
+    --accent: #c59b27;
+    --accent-light: #fbf6e6;
+    --bg: #f4f7f5;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --danger: #dc2626;
+    --danger-light: #fef2f2;
+    --warning: #d97706;
+    --warning-light: #fffbeb;
+    --info: #0284c7;
+    --info-light: #f0f9ff;
+    --radius: 12px;
+    --shadow: 0 4px 20px -2px rgba(15, 81, 50, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; }
+  
+  /* Utilities */
+  .hidden { display: none !important; }
+  .flex { display: flex; }
+  .items-center { align-items: center; }
+  .justify-between { justify-content: space-between; }
+  .gap-2 { gap: 0.5rem; }
+  .gap-3 { gap: 0.75rem; }
+  .gap-4 { gap: 1rem; }
+  .flex-wrap { flex-wrap: wrap; }
+  .mt-1 { margin-top: 0.25rem; }
+  .mt-2 { margin-top: 0.5rem; }
+  .mt-4 { margin-top: 1rem; }
+  .mb-1 { margin-bottom: 0.25rem; }
+  .mb-2 { margin-bottom: 0.5rem; }
+  .mb-3 { margin-bottom: 0.75rem; }
+  .mb-4 { margin-bottom: 1rem; }
+  .text-sm { font-size: 0.875rem; }
+  .text-xs { font-size: 0.75rem; }
+  .font-bold { font-weight: 700; }
+  .font-semibold { font-weight: 600; }
+  .text-muted { color: var(--text-muted); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    padding: 0.55rem 1rem; border-radius: 8px; font-weight: 600; font-size: 0.84rem;
+    cursor: pointer; border: 1px solid transparent; transition: all 0.2s; text-decoration: none;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: #b0891f; }
+  .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+  .btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .btn-success { background: #16a34a; color: #fff; }
+  .btn-success:hover { background: #15803d; }
+  .btn-info { background: #0284c7; color: #fff; }
+  .btn-info:hover { background: #0369a1; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-danger:hover { background: #b91c1c; }
+  .btn-sm { padding: 0.34rem 0.65rem; font-size: 0.76rem; border-radius: 6px; }
+
+  /* Inputs */
+  .form-group { margin-bottom: 1rem; }
+  .form-label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--text); }
+  .form-control {
+    width: 100%; padding: 0.6rem 0.85rem; border: 1px solid var(--border);
+    border-radius: 8px; font-size: 0.88rem; background: #fff; color: var(--text);
+    transition: border-color 0.2s;
+  }
+  .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.12); }
+
+  /* Login View */
+  .login-wrapper {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #093621 0%, #0f5132 50%, #196943 100%);
+    padding: 1.5rem; position: relative; overflow: hidden;
+  }
+  .login-wrapper::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(197, 155, 39, 0.15) 1px, transparent 1px);
+    background-size: 24px 24px; pointer-events: none;
+  }
+  .login-card {
+    background: #fff; width: 100%; max-width: 440px; border-radius: 18px;
+    padding: 2.25rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35);
+    position: relative; z-index: 1; border-top: 5px solid var(--accent);
+  }
+  .logo-box {
+    width: 82px; height: 82px; margin: 0 auto 1rem; border-radius: 50%;
+    background: var(--primary-light); border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+  .role-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+    background: #f1f5f9; padding: 0.35rem; border-radius: 10px; margin: 1.25rem 0;
+  }
+  .role-tab {
+    padding: 0.6rem; text-align: center; border-radius: 8px; font-weight: 700;
+    font-size: 0.85rem; cursor: pointer; color: var(--text-muted); border: none; background: transparent;
+    transition: all 0.2s;
+  }
+  .role-tab.active { background: #fff; color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+  /* Layout Shell */
+  .app-shell { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: 270px; background: var(--primary-dark); color: #fff;
+    display: flex; flex-direction: column; flex-shrink: 0; transition: all 0.3s;
+  }
+  .sidebar-header {
+    padding: 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .sidebar-logo {
+    width: 44px; height: 44px; border-radius: 10px; background: #fff;
+    padding: 3px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .sidebar-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .nav-menu { padding: 1rem 0.75rem; flex: 1; display: flex; flex-direction: column; gap: 0.3rem; overflow-y: auto; }
+  .nav-section-title {
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.5); padding: 0.75rem 0.75rem 0.25rem; font-weight: 700;
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0.9rem;
+    border-radius: 9px; color: rgba(255,255,255,0.82); font-size: 0.86rem;
+    font-weight: 500; cursor: pointer; border: none; background: transparent;
+    width: 100%; text-align: left; transition: all 0.15s;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
+  .nav-item.active { background: var(--accent); color: #fff; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+  .sidebar-footer { padding: 1rem; border-top: 1px solid rgba(255,255,255,0.1); }
+
+  /* Main Content */
+  .main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .topbar {
+    background: #fff; border-bottom: 1px solid var(--border); padding: 0.9rem 1.75rem;
+    display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 20;
+  }
+  .content-body { padding: 1.75rem; max-width: 1340px; width: 100%; margin: 0 auto; }
+
+  /* Cards & Stats */
+  .card {
+    background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border);
+    box-shadow: var(--shadow); padding: 1.4rem; margin-bottom: 1.5rem;
+  }
+  .card-header {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    gap: 1rem; padding-bottom: 1rem; margin-bottom: 1.15rem; border-bottom: 1px solid var(--border);
+  }
+  .card-title { font-size: 1.05rem; font-weight: 700; color: var(--primary-dark); }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;
+  }
+  .stat-card {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1.15rem; display: flex; align-items: center; gap: 1rem; box-shadow: var(--shadow);
+  }
+  .stat-icon {
+    width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center;
+    justify-content: center; font-size: 1.35rem; flex-shrink: 0;
+  }
+
+  /* Tables */
+  .table-responsive { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th {
+    background: #f8fafc; color: var(--primary-dark); font-weight: 700;
+    text-align: left; padding: 0.75rem 0.9rem; border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+  }
+  td { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #fbfdfc; }
+
+  /* Badges */
+  .badge {
+    display: inline-block; padding: 0.22rem 0.6rem; border-radius: 999px;
+    font-size: 0.73rem; font-weight: 700;
+  }
+  .badge-green { background: #dcfce7; color: #166534; }
+  .badge-blue { background: #dbeafe; color: #1e40af; }
+  .badge-amber { background: #fef3c7; color: #92400e; }
+  .badge-red { background: #fee2e2; color: #991b1b; }
+  .badge-purple { background: #f3e8ff; color: #6b21a8; }
+
+  /* Attendance Radio Pills */
+  .att-group { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  .att-pill {
+    padding: 0.3rem 0.65rem; border-radius: 6px; font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; border: 1px solid var(--border); background: #fff; color: var(--text-muted);
+    user-select: none; transition: all 0.15s;
+  }
+  .att-pill[data-val="H"].selected { background: #16a34a; color: #fff; border-color: #16a34a; }
+  .att-pill[data-val="I"].selected { background: #0284c7; color: #fff; border-color: #0284c7; }
+  .att-pill[data-val="S"].selected { background: #d97706; color: #fff; border-color: #d97706; }
+  .att-pill[data-val="A"].selected { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+  /* Grid helpers */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+
+  /* Sub-tabs inside Admin Kelola Laporan Dosen */
+  .sub-tabs {
+    display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.25rem;
+    border-bottom: 2px solid var(--border); padding-bottom: 0.75rem;
+  }
+  .sub-tab-btn {
+    padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem;
+    border: 1px solid var(--border); background: #fff; color: var(--text-muted);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .sub-tab-btn.active {
+    background: var(--primary); color: #fff; border-color: var(--primary);
+  }
+
+  /* Modal Dialog */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1rem; z-index: 1000; backdrop-filter: blur(2px);
+  }
+  .modal-box {
+    background: #fff; width: 100%; max-width: 960px; max-height: 90vh;
+    border-radius: 14px; display: flex; flex-direction: column;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); overflow: hidden;
+  }
+  .modal-header {
+    padding: 1.1rem 1.4rem; background: var(--primary-dark); color: #fff;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  .modal-body { padding: 1.4rem; overflow-y: auto; flex: 1; }
+  .modal-footer {
+    padding: 0.9rem 1.4rem; background: #f8fafc; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--primary-dark);
+    color: #fff; padding: 0.85rem 1.25rem; border-radius: 10px; font-size: 0.86rem;
+    font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 9999;
+    border-left: 4px solid var(--accent); animation: slideUp 0.25s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  /* Print Area Styles */
+  #print-container { display: none; }
+  @media print {
+    body * { visibility: hidden; }
+    #print-container, #print-container * { visibility: visible; }
+    #print-container {
+      display: block !important; position: absolute; left: 0; top: 0; width: 100%;
+      background: #fff; color: #000; padding: 10px;
+    }
+    .kop-surat {
+      display: flex; align-items: center; gap: 16px; border-bottom: 3px double #000;
+      padding-bottom: 10px; margin-bottom: 16px;
+    }
+    .kop-surat img { width: 72px; height: 72px; object-fit: contain; }
+    .kop-text { text-align: center; flex: 1; }
+    .kop-text h2 { font-size: 16pt; margin: 0; text-transform: uppercase; }
+    .kop-text p { font-size: 9.5pt; margin: 2px 0; }
+    table.print-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 9.5pt; }
+    table.print-table th, table.print-table td { border: 1px solid #000; padding: 5px 7px; text-align: left; }
+    table.print-table th { background: #eee !important; -webkit-print-color-adjust: exact; }
+  }
+
+  @media (max-width: 820px) {
+    .app-shell { flex-direction: column; }
+    .sidebar { width: 100%; }
+    .nav-menu { flex-direction: row; flex-wrap: wrap; }
+    .nav-section-title { display: none; }
+    .nav-item { width: auto; }
+  }
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+</head>
+<body>
+
+<!-- ==================== LOGIN VIEW ==================== -->
+<div id="login-view" class="login-wrapper">
+  <div class="login-card">
+    <div class="logo-box" id="login-logo-box"></div>
+    <div style="text-align:center;">
+      <div style="font-family:'Amiri',serif; font-size:1.25rem; color:var(--primary); font-weight:700;">معهد علي السنة ماكاسار</div>
+      <h1 id="login-inst-name" style="font-size:1.15rem; font-weight:800; color:var(--primary-dark); margin-top:2px;">MA'HAD ALY AS-SUNNAH MAKASSAR</h1>
+      <p class="text-xs text-muted mt-2">Sistem Informasi Akademik & Learning Management System (LMS)</p>
+    </div>
+
+    <div class="role-tabs">
+      <button type="button" class="role-tab active" id="tab-dosen" onclick="switchLoginRole('dosen')">Panel Dosen</button>
+      <button type="button" class="role-tab" id="tab-admin" onclick="switchLoginRole('admin')">Panel Admin</button>
+    </div>
+
+    <form id="login-form" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label class="form-label" id="login-user-label">Username Dosen</label>
+        <input type="text" id="login-username" class="form-control" placeholder="Masukkan username..." required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Kata Sandi (Password)</label>
+        <input type="password" id="login-password" class="form-control" placeholder="Masukkan password..." required>
+      </div>
+      <div id="login-error" class="text-xs mb-2 hidden" style="color:var(--danger); background:var(--danger-light); padding:0.5rem 0.75rem; border-radius:6px; font-weight:600;"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%; padding:0.75rem; font-size:0.92rem; margin-top:0.25rem;">
+        Masuk ke Sistem
+      </button>
+    </form>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MAIN APP SHELL ==================== -->
+<div id="app-shell" class="app-shell hidden">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo" id="sidebar-logo-box"></div>
+      <div style="min-width:0;">
+        <div style="font-size:0.82rem; font-weight:800; line-height:1.25; color:#fff;" id="sidebar-inst-name">MA'HAD ALY AS-SUNNAH</div>
+        <div style="font-size:0.7rem; color:var(--accent); font-weight:700; margin-top:2px;" id="sidebar-role-badge">PANEL DOSEN</div>
+      </div>
+    </div>
+
+    <nav class="nav-menu" id="sidebar-nav"></nav>
+
+    <div class="sidebar-footer">
+      <div style="font-size:0.78rem; font-weight:700; color:#fff; margin-bottom:2px;" id="sidebar-user-name">User</div>
+      <div style="font-size:0.7rem; color:rgba(255,255,255,0.65); margin-bottom:0.75rem;" id="sidebar-user-sub">Role</div>
+      <button class="btn btn-danger btn-sm" style="width:100%;" onclick="logout()">Keluar (Logout)</button>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div>
+        <h2 id="page-title" style="font-size:1.15rem; font-weight:800; color:var(--primary-dark);">Dashboard</h2>
+        <div id="page-subtitle" class="text-xs text-muted">Tahun Akademik 2026/2027</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="badge badge-green" id="topbar-date"></span>
+      </div>
+    </header>
+
+    <main class="content-body" id="main-content"></main>
+  </div>
+</div>
+
+<!-- Modal Preview Detail Laporan Dosen -->
+<div id="detail-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div id="modal-title" style="font-weight:800; font-size:1.02rem;">Detail Laporan</div>
+        <div id="modal-subtitle" style="font-size:0.76rem; opacity:0.85;"></div>
+      </div>
+      <button class="btn btn-sm" style="background:rgba(255,255,255,0.15); color:#fff;" onclick="closeModal()">✕ Tutup</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer" id="modal-footer"></div>
+  </div>
+</div>
+
+<!-- Print Container -->
+<div id="print-container"></div>
+
+<script>
+// ============================================================================
+// DEFAULT LOGO SVG (DATA URI) & INITIAL DATA
+// ============================================================================
+const DEFAULT_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f5132"/>
+      <stop offset="100%" stop-color="#093621"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="url(#g1)" stroke="#c59b27" stroke-width="5"/>
+  <circle cx="60" cy="60" r="47" fill="none" stroke="#c59b27" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <path d="M60 22 L72 34 L88 34 L88 50 L100 62 L88 74 L88 90 L72 90 L60 102 L48 90 L32 90 L32 74 L20 62 L32 50 L32 34 L48 34 Z" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+  <path d="M35 72 Q60 64 60 76 Q60 64 85 72 L85 46 Q60 38 60 50 Q60 38 35 46 Z" fill="#ffffff"/>
+  <path d="M60 50 L60 76" stroke="#0f5132" stroke-width="2"/>
+  <polygon points="60,25 63,32 70,32 64,36 66,43 60,39 54,43 56,36 50,32 57,32" fill="#c59b27"/>
+  <text x="60" y="92" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#c59b27" text-anchor="middle">MA'HAD ALY</text>
+  <text x="60" y="102" font-family="Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#ffffff" text-anchor="middle">AS-SUNNAH</text>
+</svg>
+`);
+
+const INITIAL_STUDENTS = [{"nim": "S1226015", "nama": "ABDULLAH", "prodi": "S1 HES", "kelas": "Ikhwan", "kode_prodi": "S1HES26"}, {"nim": "S1226016", "nama": "FIRGIAWAN LISTIANTO", "prodi": "S1 HES", "kelas": "Ikhwan", "kode_prodi": "S1HES26"}, {"nim": "S1226017", "nama": "MAULANA ZAINAL", "prodi": "S1 HES", "kelas": "Ikhwan", "kode_prodi": "S1HES26"}, {"nim": "S1226018", "nama": "MUHAMMAD FATHII AKMAL", "prodi": "S1 HES", "kelas": "Ikhwan", "kode_prodi": "S1HES26"}, {"nim": "S1226019", "nama": "MUHAMMAD ILHAM ISMAIL", "prodi": "S1 HES", "kelas": "Ikhwan", "kode_prodi": "S1HES26"}, {"nim": "S1226020", "nama": "MUHAMMAD KANZUL ARSY", "prodi": "S1 HES", "kelas": "Ikhwan", "kode_prodi": "S1HES26"}, {"nim": "S1226021", "nama": "MUHAMMAD NUH", "prodi": "S1 HES", "kelas": "Ikhwan", "kode_prodi": "S1HES26"}, {"nim": "S1226022", "nama": "NAJWAN NAUFAL AZIZ", "prodi": "S1 HES", "kelas": "Ikhwan", "kode_prodi": "S1HES26"}, {"nim": "S1226023", "nama": "SULAIMAN IBNU TAUFAN", "prodi": "S1 HES", "kelas": "Ikhwan", "kode_prodi": "S1HES26"}, {"nim": "S1226024", "nama": "THOLHAH ALFATH", "prodi": "S1 HES", "kelas": "Ikhwan", "kode_prodi": "S1HES26"}, {"nim": "S1226025", "nama": "AISYAH AL-HUMAIRO", "prodi": "S1 HES", "kelas": "Akhwat", "kode_prodi": "S1HES26"}, {"nim": "S1226026", "nama": "ASY-SYIFA ZALSABILA", "prodi": "S1 HES", "kelas": "Akhwat", "kode_prodi": "S1HES26"}, {"nim": "S1226027", "nama": "HAFSAH", "prodi": "S1 HES", "kelas": "Akhwat", "kode_prodi": "S1HES26"}, {"nim": "S1226028", "nama": "KARIYMAH RUSLI", "prodi": "S1 HES", "kelas": "Akhwat", "kode_prodi": "S1HES26"}, {"nim": "S1226029", "nama": "MISYKAH SAFINA", "prodi": "S1 HES", "kelas": "Akhwat", "kode_prodi": "S1HES26"}, {"nim": "T1126051", "nama": "ABDILLAH BILL FIQRAN HANAFI", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126052", "nama": "ABDILLAH BIN HASAN", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126053", "nama": "ABDUL MUHYI", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126054", "nama": "ABDURRAHMAN", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126055", "nama": "ABRAR", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126056", "nama": "ADNAN ARAFAT", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126057", "nama": "AHMAD", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126058", "nama": "AHMAD NADIM AL WALY", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126059", "nama": "ANDI FAUZAN ASSALAFY", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126061", "nama": "DIMAS PUTRA SULISTYO", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126062", "nama": "FAKHRULLAH BIN ABD. RAHMAN", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126063", "nama": "HIDAYAT", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126064", "nama": "IMAM AHMAD NATSIR", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126065", "nama": "M. RIFKI AUNUR RAHMAN", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126066", "nama": "MISBAHUDDIN", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126067", "nama": "MUH. ABID ABIYYU", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126068", "nama": "MUH. THARIQ AL GIFFARI", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126069", "nama": "MUHAMMAD ABDUL WAHID", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126070", "nama": "MUHAMMAD AL MUBARAK", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126071", "nama": "MUHAMMAD ASYQAR YAZID DZAKY AR.", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126072", "nama": "MUJAHID", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126073", "nama": "SAIFUL HAQ ASY SYARIF", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126074", "nama": "SYAMIL MUSLIM SYARIF", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126075", "nama": "ZUHAIR", "prodi": "S1 PAI", "kelas": "Ikhwan", "kode_prodi": "S1PAI26"}, {"nim": "T1126076", "nama": "AFIQAH ALIYAH F", "prodi": "S1 PAI", "kelas": "Akhwat", "kode_prodi": "S1PAI26"}, {"nim": "T1126077", "nama": "AISYAH", "prodi": "S1 PAI", "kelas": "Akhwat", "kode_prodi": "S1PAI26"}, {"nim": "T1126078", "nama": "AISYAH AMIRAH IDRIS", "prodi": "S1 PAI", "kelas": "Akhwat", "kode_prodi": "S1PAI26"}, {"nim": "T1126079", "nama": "ALYA NUR AFIFAH", "prodi": "S1 PAI", "kelas": "Akhwat", "kode_prodi": "S1PAI26"}, {"nim": "T1126081", "nama": "ASY SYIFA", "prodi": "S1 PAI", "kelas": "Akhwat", "kode_prodi": "S1PAI26"}, {"nim": "T1126082", "nama": "CINDY CLAUDIA", "prodi": "S1 PAI", "kelas": "Akhwat", "kode_prodi": "S1PAI26"}, {"nim": "T1126083", "nama": "MINNATULLAH SULAEMAN", "prodi": "S1 PAI", "kelas": "Akhwat", "kode_prodi": "S1PAI26"}, {"nim": "T1126084", "nama": "MULAYKAH ALFADILAH", "prodi": "S1 PAI", "kelas": "Akhwat", "kode_prodi": "S1PAI26"}, {"nim": "T1126085", "nama": "MUTHIAH BINTI ISMAIL", "prodi": "S1 PAI", "kelas": "Akhwat", "kode_prodi": "S1PAI26"}, {"nim": "T1126086", "nama": "NAILAH NASYWA HAMKA", "prodi": "S1 PAI", "kelas": "Akhwat", "kode_prodi": "S1PAI26"}, {"nim": "T1126087", "nama": "NUR HIDAYAH", "prodi": "S1 PAI", "kelas": "Akhwat", "kode_prodi": "S1PAI26"}, {"nim": "T1126088", "nama": "SHOFIYAH", "prodi": "S1 PAI", "kelas": "Akhwat", "kode_prodi": "S1PAI26"}, {"nim": "T1126089", "nama": "SYAHWA ALIEFIA SALEH", "prodi": "S1 PAI", "kelas": "Akhwat", "kode_prodi": "S1PAI26"}, {"nim": "T1126090", "nama": "WAHYUNI NURHASYIM", "prodi": "S1 PAI", "kelas": "Akhwat", "kode_prodi": "S1PAI26"}];
+
+const DEFAULT_STATE = {
+  settings: {
+    instName: "MA'HAD ALY AS-SUNNAH MAKASSAR",
+    instSub: "Program Pendidikan Tinggi Kader Ulama & Ilmu Keislaman",
+    instAddress: "Jl. Baji Rupa No. 22, Kel. Balang Baru, Kec. Tamalate, Kota Makassar, Sulawesi Selatan",
+    instContact: "Telp: (0411) 854321 | Website: mahadaly-assunnah.ac.id | Email: akademik@mahadaly-assunnah.ac.id",
+    tahunPelajaran: "2026/2027",
+    semester: "Ganjil",
+    tahunAkademik: "2026/2027 - Ganjil",
+    logo: DEFAULT_LOGO_SVG
+  },
+  admin: {
+    username: "admin",
+    password: "admin123",
+    nama: "Administrator Akademik"
+  },
+  prodiList: [
+    { id: "P1", kode: "S1PAI", nama: "S1 Pendidikan Agama Islam (PAI)" },
+    { id: "P2", kode: "S1HES", nama: "S1 Hukum Ekonomi Syariah (HES)" }
+  ],
+  dosens: [
+    {
+      id: "D1",
+      nama: "Andi Fitriani, S.Si., M.Pd.",
+      nidn: "0915048801",
+      username: "fitriani",
+      password: "dosen123"
+    },
+    {
+      id: "D2",
+      nama: "Dr. Andis Sugrani, M.Si.",
+      nidn: "0921058502",
+      username: "andis",
+      password: "dosen123"
+    }
+  ],
+  matkuls: [
+    {
+      id: "MK1",
+      kode: "PAI101",
+      nama: "Ilmu Alamiah Dasar",
+      sks: 2,
+      dosenId: "D1",
+      prodi: "S1 PAI",
+      kelas: "Akhwat"
+    },
+    {
+      id: "MK2",
+      kode: "PAI102",
+      nama: "Dasar Manajemen Pendidikan Islam",
+      sks: 3,
+      dosenId: "D1",
+      prodi: "S1 PAI",
+      kelas: "Akhwat"
+    },
+    {
+      id: "MK3",
+      kode: "HES101",
+      nama: "Pengantar Fiqh Muamalah",
+      sks: 3,
+      dosenId: "D2",
+      prodi: "S1 HES",
+      kelas: "Ikhwan"
+    }
+  ],
+  students: INITIAL_STUDENTS,
+  gradeCriteria: {
+    bobotKehadiran: 10,
+    bobotTugas: 20,
+    bobotUTS: 30,
+    bobotUAS: 40,
+    scales: [
+      { huruf: "A", min: 85, max: 100, bobot: 4.0, predikat: "Sangat Baik" },
+      { huruf: "A-", min: 80, max: 84.99, bobot: 3.75, predikat: "Baik Sekali" },
+      { huruf: "B+", min: 75, max: 79.99, bobot: 3.5, predikat: "Lebih dari Baik" },
+      { huruf: "B", min: 70, max: 74.99, bobot: 3.0, predikat: "Baik" },
+      { huruf: "B-", min: 65, max: 69.99, bobot: 2.75, predikat: "Cukup Baik" },
+      { huruf: "C+", min: 60, max: 64.99, bobot: 2.5, predikat: "Lebih dari Cukup" },
+      { huruf: "C", min: 55, max: 59.99, bobot: 2.0, predikat: "Cukup" },
+      { huruf: "D", min: 40, max: 54.99, bobot: 1.0, predikat: "Kurang" },
+      { huruf: "E", min: 0, max: 39.99, bobot: 0.0, predikat: "Gagal" }
+    ]
+  },
+  attendanceRecords: [],
+  journals: [],
+  grades: []
+};
+
+// ============================================================================
+// STATE MANAGEMENT (LOCALSTORAGE)
+// ============================================================================
+const STORAGE_KEY = "mahad_aly_lms_state_v2";
+let state = loadState();
+let currentUser = null; // { role: 'dosen'|'admin', data: ... }
+let loginRole = "dosen";
+let currentPage = "";
+let adminLaporanSubTab = "absensi"; // 'absensi' | 'jurnal' | 'nilai'
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("mahad_aly_lms_state_v1");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const merged = { ...DEFAULT_STATE, ...parsed };
+      merged.settings = { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) };
+      if (!merged.settings.tahunPelajaran && merged.settings.tahunAkademik) {
+        const parts = merged.settings.tahunAkademik.split("-").map(s => s.trim());
+        merged.settings.tahunPelajaran = parts[0] || "2026/2027";
+        merged.settings.semester = parts[1] || "Ganjil";
+      }
+      merged.settings.tahunAkademik = `${merged.settings.tahunPelajaran} - ${merged.settings.semester}`;
+      return merged;
+    }
+  } catch (e) { console.error(e); }
+  return JSON.parse(JSON.stringify(DEFAULT_STATE));
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  pushStateToFirebase();
+}
+
+function showToast(msg) {
+  const existing = document.querySelector(".toast");
+  if (existing) existing.remove();
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+
+function openModal(title, subtitle, bodyHtml, footerHtml = "") {
+  document.getElementById("modal-title").textContent = title;
+  document.getElementById("modal-subtitle").textContent = subtitle;
+  document.getElementById("modal-body").innerHTML = bodyHtml;
+  document.getElementById("modal-footer").innerHTML = footerHtml;
+  document.getElementById("detail-modal").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("detail-modal").classList.add("hidden");
+}
+
+// ============================================================================
+// LOGIN & AUTHENTICATION (NO RESET BUTTON ON LOGIN SCREEN)
+// ============================================================================
+function renderBranding() {
+  const logoHtml = `<img src="${state.settings.logo}" alt="Logo Ma'had Aly">`;
+  const loginLogo = document.getElementById("login-logo-box");
+  if (loginLogo) loginLogo.innerHTML = logoHtml;
+  const sideLogo = document.getElementById("sidebar-logo-box");
+  if (sideLogo) sideLogo.innerHTML = logoHtml;
+  const loginInst = document.getElementById("login-inst-name");
+  if (loginInst) loginInst.textContent = state.settings.instName;
+  const sideInst = document.getElementById("sidebar-inst-name");
+  if (sideInst) sideInst.textContent = state.settings.instName;
+}
+
+function switchLoginRole(role) {
+  loginRole = role;
+  document.getElementById("tab-dosen").classList.toggle("active", role === "dosen");
+  document.getElementById("tab-admin").classList.toggle("active", role === "admin");
+  document.getElementById("login-user-label").textContent = role === "dosen" ? "Username Dosen" : "Username Administrator";
+  document.getElementById("login-error").classList.add("hidden");
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  const u = document.getElementById("login-username").value.trim();
+  const p = document.getElementById("login-password").value.trim();
+  const errEl = document.getElementById("login-error");
+
+  if (loginRole === "admin") {
+    if (u === state.admin.username && p === state.admin.password) {
+      currentUser = { role: "admin", data: state.admin };
+      enterApp();
+    } else {
+      errEl.textContent = "Username atau Password Admin salah!";
+      errEl.classList.remove("hidden");
+    }
+  } else {
+    const dosen = state.dosens.find(d => d.username.toLowerCase() === u.toLowerCase() && d.password === p);
+    if (dosen) {
+      currentUser = { role: "dosen", data: dosen };
+      enterApp();
+    } else {
+      errEl.textContent = "Username atau Password Dosen tidak ditemukan!";
+      errEl.classList.remove("hidden");
+    }
+  }
+}
+
+function logout() {
+  currentUser = null;
+  document.getElementById("app-shell").classList.add("hidden");
+  document.getElementById("login-view").classList.remove("hidden");
+  document.getElementById("login-password").value = "";
+}
+
+function enterApp() {
+  document.getElementById("login-view").classList.add("hidden");
+  document.getElementById("app-shell").classList.remove("hidden");
+  renderBranding();
+
+  const today = new Date().toLocaleDateString("id-ID", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  document.getElementById("topbar-date").textContent = today;
+
+  if (currentUser.role === "dosen") {
+    document.getElementById("sidebar-role-badge").textContent = "PANEL DOSEN";
+    document.getElementById("sidebar-user-name").textContent = currentUser.data.nama;
+    document.getElementById("sidebar-user-sub").textContent = "NIDN: " + (currentUser.data.nidn || "-");
+    buildNav([
+      { id: "dosen-dashboard", label: "Dashboard Dosen", icon: "📊" },
+      { id: "dosen-absensi", label: "Input Absensi Mahasiswa", icon: "✅" },
+      { id: "dosen-rekap-absen", label: "Rekap & Cetak Absensi", icon: "📋" },
+      { id: "dosen-jurnal", label: "Jurnal Mengajar Dosen", icon: "📖" },
+      { id: "dosen-nilai", label: "Input & Rekap Nilai", icon: "🎓" }
+    ]);
+    navigateTo("dosen-dashboard");
+  } else {
+    document.getElementById("sidebar-role-badge").textContent = "PANEL ADMINISTRATOR";
+    document.getElementById("sidebar-user-name").textContent = state.admin.nama;
+    document.getElementById("sidebar-user-sub").textContent = "Super Admin Ma'had Aly";
+    buildNav([
+      { id: "admin-dashboard", label: "Dashboard Admin", icon: "🏛️" },
+      { id: "admin-laporan-dosen", label: "Kelola Laporan Dosen", icon: "📂" },
+      { id: "admin-dosen", label: "Akun Dosen & Mata Kuliah", icon: "👨‍🏫" },
+      { id: "admin-mahasiswa", label: "Data Mahasantri & Import", icon: "👥" },
+      { id: "admin-prodi", label: "Program Studi (Prodi)", icon: "📚" },
+      { id: "admin-kriteria", label: "Kriteria Penilaian", icon: "⚖️" },
+      { id: "admin-kop", label: "Kop Surat & Logo Ma'had", icon: "🖼️" },
+      { id: "admin-semester", label: "Semester & Reset Data", icon: "🔄" },
+      { id: "admin-akun", label: "Ubah Password Admin", icon: "🔐" }
+    ]);
+    navigateTo("admin-dashboard");
+  }
+}
+
+function buildNav(items) {
+  const nav = document.getElementById("sidebar-nav");
+  nav.innerHTML = items.map(it => `
+    <button class="nav-item" id="nav-${it.id}" onclick="navigateTo('${it.id}')">
+      <span>${it.icon}</span>
+      <span>${it.label}</span>
+    </button>
+  `).join("");
+}
+
+function navigateTo(pageId) {
+  currentPage = pageId;
+  document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+  const activeBtn = document.getElementById("nav-" + pageId);
+  if (activeBtn) activeBtn.classList.add("active");
+
+  const titles = {
+    "dosen-dashboard": ["Dashboard Dosen", "Ringkasan jadwal mengajar, kehadiran, dan aktivitas akademik"],
+    "dosen-absensi": ["Input Absensi Mahasantri", "Pilih Prodi, Kelas, dan Mata Kuliah lalu catat kehadiran"],
+    "dosen-rekap-absen": ["Rekapitulasi Absensi", "Lihat rekap per pertemuan atau akumulasi, cetak & ekspor Excel/CSV"],
+    "dosen-jurnal": ["Jurnal Mengajar Dosen", "Catat materi perkuliahan, metode, serta cetak/ekspor laporan"],
+    "dosen-nilai": ["Input & Konversi Nilai", "Hitung nilai akhir otomatis sesuai bobot kriteria Ma'had Aly"],
+    "admin-dashboard": ["Dashboard Administrator", "Pusat kendali akademik Ma'had Aly As-Sunnah Makassar"],
+    "admin-laporan-dosen": ["Kelola Laporan Dosen", "Lihat detail, print, dan unduh Excel/CSV Absensi, Jurnal, & Nilai per Dosen dan Mata Kuliah"],
+    "admin-dosen": ["Manajemen Akun Dosen & Mata Kuliah", "Kelola akun login dosen dan penugasan mata kuliah"],
+    "admin-mahasiswa": ["Manajemen Data Mahasantri", "Tambah manual atau import data NIM & Nama dari file Excel (.xlsx)"],
+    "admin-prodi": ["Manajemen Program Studi", "Kelola daftar Program Studi aktif di Ma'had Aly"],
+    "admin-kriteria": ["Kriteria & Bobot Penilaian", "Atur persentase Kehadiran, Tugas, UTS, UAS dan skala huruf"],
+    "admin-kop": ["Pengaturan Kop Surat & Logo", "Kustomisasi identitas kop resmi untuk cetak PDF/Print"],
+    "admin-semester": ["Periode Semester & Arsip / Pembersihan Data", "Atur Semester & Tahun Pelajaran, unduh seluruh arsip data, dan bersihkan data semester"],
+    "admin-akun": ["Pengaturan Akun & Password Admin", "Ubah username, nama tampilan, dan kata sandi Administrator"]
+  };
+
+  const [t, sub] = titles[pageId] || ["LMS Ma'had Aly", ""];
+  document.getElementById("page-title").textContent = t;
+  document.getElementById("page-subtitle").textContent = sub + " • TA " + state.settings.tahunAkademik;
+
+  const container = document.getElementById("main-content");
+  switch (pageId) {
+    case "dosen-dashboard": renderDosenDashboard(container); break;
+    case "dosen-absensi": renderDosenAbsensi(container); break;
+    case "dosen-rekap-absen": renderDosenRekapAbsen(container); break;
+    case "dosen-jurnal": renderDosenJurnal(container); break;
+    case "dosen-nilai": renderDosenNilai(container); break;
+    case "admin-dashboard": renderAdminDashboard(container); break;
+    case "admin-laporan-dosen": renderAdminLaporanDosen(container); break;
+    case "admin-dosen": renderAdminDosen(container); break;
+    case "admin-mahasiswa": renderAdminMahasiswa(container); break;
+    case "admin-prodi": renderAdminProdi(container); break;
+    case "admin-kriteria": renderAdminKriteria(container); break;
+    case "admin-kop": renderAdminKop(container); break;
+    case "admin-semester": renderAdminSemester(container); break;
+    case "admin-akun": renderAdminAkunPassword(container); break;
+  }
+}
+
+// ============================================================================
+// EXPORT & PRINT HELPERS (EXCEL, CSV, PRINT WITH KOP SURAT)
+// ============================================================================
+function exportToExcel(rows, sheetName, filename) {
+  if (!rows || rows.length === 0) { showToast("Tidak ada data untuk diunduh."); return; }
+  const ws = XLSX.utils.json_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, sheetName.slice(0, 31));
+  XLSX.writeFile(wb, filename + ".xlsx");
+  showToast("Berhasil mengunduh " + filename + ".xlsx");
+}
+
+function exportToCSV(rows, filename) {
+  if (!rows || rows.length === 0) { showToast("Tidak ada data untuk diunduh."); return; }
+  const ws = XLSX.utils.json_to_sheet(rows);
+  const csv = XLSX.utils.sheet_to_csv(ws);
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename + ".csv";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("Berhasil mengunduh " + filename + ".csv");
+}
+
+function printDocument(title, metaHtml, tableHtml, signatureName = "") {
+  const pc = document.getElementById("print-container");
+  const today = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+  pc.innerHTML = `
+    <div class="kop-surat">
+      <img src="${state.settings.logo}" alt="Logo">
+      <div class="kop-text">
+        <h2>${state.settings.instName}</h2>
+        <p style="font-weight:bold;">${state.settings.instSub}</p>
+        <p>${state.settings.instAddress}</p>
+        <p>${state.settings.instContact}</p>
+      </div>
+    </div>
+    <h3 style="text-align:center; text-transform:uppercase; margin-bottom:4px; font-size:12pt;">${title}</h3>
+    <div style="text-align:center; font-size:9.5pt; font-weight:bold; margin-bottom:10px;">Tahun Pelajaran ${state.settings.tahunPelajaran} • Semester ${state.settings.semester}</div>
+    <div style="margin-bottom:10px; font-size:9.5pt;">${metaHtml}</div>
+    ${tableHtml}
+    <div style="margin-top:28px; display:flex; justify-content:flex-end; font-size:9.5pt;">
+      <div style="text-align:center; min-width:220px;">
+        <div>Makassar, ${today}</div>
+        <div>${signatureName ? "Dosen Pengampu," : "Bagian Akademik,"}</div>
+        <div style="height:55px;"></div>
+        <div style="font-weight:bold; text-decoration:underline;">${signatureName || state.admin.nama}</div>
+      </div>
+    </div>
+  `;
+  setTimeout(() => window.print(), 150);
+}
+
+// ============================================================================
+// GRADE CALCULATION ENGINE & SHARED DATA BUILDERS
+// ============================================================================
+function calculateFinalGrade(kehadiranPct, tugas, uts, uas) {
+  const c = state.gradeCriteria;
+  const h = Number(kehadiranPct) || 0;
+  const t = Number(tugas) || 0;
+  const m = Number(uts) || 0;
+  const f = Number(uas) || 0;
+
+  const nilaiAkhir = (
+    (h * (Number(c.bobotKehadiran) / 100)) +
+    (t * (Number(c.bobotTugas) / 100)) +
+    (m * (Number(c.bobotUTS) / 100)) +
+    (f * (Number(c.bobotUAS) / 100))
+  );
+  const rounded = Math.round(nilaiAkhir * 100) / 100;
+
+  let matched = c.scales[c.scales.length - 1];
+  for (const s of c.scales) {
+    if (rounded >= Number(s.min) && rounded <= Number(s.max)) {
+      matched = s;
+      break;
+    }
+  }
+  return {
+    angka: rounded,
+    huruf: matched ? matched.huruf : "E",
+    bobot: matched ? matched.bobot : 0,
+    predikat: matched ? matched.predikat : "-"
+  };
+}
+
+function getStudentAttendancePct(mkId, nim) {
+  const recs = state.attendanceRecords.filter(r => r.mkId === mkId);
+  if (recs.length === 0) return 100;
+  let hadir = 0;
+  recs.forEach(r => {
+    const st = r.details[nim];
+    if (st === "H") hadir += 1;
+    else if (st === "I" || st === "S") hadir += 0.5;
+  });
+  return Math.round((hadir / recs.length) * 100);
+}
+
+function buildRekapAbsenData(mkId) {
+  const mk = state.matkuls.find(m => m.id === mkId);
+  if (!mk) return null;
+  const dosen = state.dosens.find(d => d.id === mk.dosenId) || { nama: "-" };
+  const students = state.students.filter(s => s.prodi === mk.prodi && s.kelas === mk.kelas);
+  const recs = state.attendanceRecords.filter(r => r.mkId === mkId).sort((a, b) => a.pertemuan - b.pertemuan);
+  return { mk, dosen, students, recs };
+}
+
+function getAbsenExportRowsForMk(mkId) {
+  const data = buildRekapAbsenData(mkId);
+  if (!data || data.recs.length === 0) return [];
+  const { mk, dosen, students, recs } = data;
+  return students.map((s, idx) => {
+    const row = {
+      No: idx + 1,
+      NIM: s.nim,
+      "Nama Mahasantri": s.nama,
+      Prodi: mk.prodi,
+      Kelas: mk.kelas,
+      "Mata Kuliah": mk.nama,
+      "Dosen Pengampu": dosen.nama
+    };
+    let h = 0, i = 0, sk = 0, a = 0;
+    recs.forEach(r => {
+      const st = r.details[s.nim] || "-";
+      row[`P${r.pertemuan} (${r.tanggal})`] = st;
+      if (st === "H") h++; else if (st === "I") i++; else if (st === "S") sk++; else if (st === "A") a++;
+    });
+    row["Hadir"] = h;
+    row["Izin"] = i;
+    row["Sakit"] = sk;
+    row["Alpa"] = a;
+    row["Persentase (%)"] = Math.round((h / recs.length) * 100) + "%";
+    return row;
+  });
+}
+
+function printAbsenForMk(mkId) {
+  const data = buildRekapAbsenData(mkId);
+  if (!data || data.recs.length === 0) { showToast("Belum ada data absensi untuk mata kuliah ini."); return; }
+  const { mk, dosen, students, recs } = data;
+
+  const meta = `
+    <b>Mata Kuliah:</b> ${mk.nama} (${mk.kode}) &nbsp;|&nbsp;
+    <b>Program Studi / Kelas:</b> ${mk.prodi} - ${mk.kelas} &nbsp;|&nbsp;
+    <b>Dosen Pengampu:</b> ${dosen.nama}
+  `;
+  const tableHtml = `
+    <table class="print-table">
+      <thead>
+        <tr>
+          <th>No</th><th>NIM</th><th>Nama Mahasantri</th>
+          ${recs.map(r => `<th style="text-align:center;">P${r.pertemuan}</th>`).join("")}
+          <th style="text-align:center;">H</th><th style="text-align:center;">I</th><th style="text-align:center;">S</th><th style="text-align:center;">A</th><th style="text-align:center;">%</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${students.map((s, idx) => {
+          let h = 0, i = 0, sk = 0, a = 0;
+          const cols = recs.map(r => {
+            const st = r.details[s.nim] || "-";
+            if (st === "H") h++; else if (st === "I") i++; else if (st === "S") sk++; else if (st === "A") a++;
+            return `<td style="text-align:center;">${st}</td>`;
+          }).join("");
+          const pct = Math.round((h / recs.length) * 100);
+          return `<tr><td>${idx + 1}</td><td>${s.nim}</td><td>${s.nama}</td>${cols}<td style="text-align:center;">${h}</td><td style="text-align:center;">${i}</td><td style="text-align:center;">${sk}</td><td style="text-align:center;">${a}</td><td style="text-align:center;">${pct}%</td></tr>`;
+        }).join("")}
+      </tbody>
+    </table>
+  `;
+  printDocument("REKAPITULASI KEHADIRAN MAHASANTRI", meta, tableHtml, dosen.nama);
+}
+
+function getJurnalExportRowsForMk(mkId) {
+  const mk = state.matkuls.find(m => m.id === mkId);
+  if (!mk) return [];
+  const dosen = state.dosens.find(d => d.id === mk.dosenId) || { nama: "-" };
+  const jurs = state.journals.filter(j => j.mkId === mkId).sort((a, b) => a.pertemuan - b.pertemuan);
+  return jurs.map((j, idx) => ({
+    No: idx + 1,
+    "Nama Dosen": dosen.nama,
+    "Mata Kuliah": mk.nama,
+    Prodi: mk.prodi,
+    Kelas: mk.kelas,
+    "Pertemuan Ke": j.pertemuan,
+    Tanggal: j.tanggal,
+    "Materi Perkuliahan": j.materi,
+    Metode: j.metode,
+    Catatan: j.catatan || "-"
+  }));
+}
+
+function printJurnalForMk(mkId) {
+  const mk = state.matkuls.find(m => m.id === mkId);
+  if (!mk) return;
+  const dosen = state.dosens.find(d => d.id === mk.dosenId) || { nama: "-", nidn: "-" };
+  const jurs = state.journals.filter(j => j.mkId === mkId).sort((a, b) => a.pertemuan - b.pertemuan);
+  if (jurs.length === 0) { showToast("Belum ada data jurnal untuk mata kuliah ini."); return; }
+
+  const meta = `
+    <b>Nama Dosen:</b> ${dosen.nama} &nbsp;|&nbsp;
+    <b>Mata Kuliah:</b> ${mk.nama} (${mk.kode}) &nbsp;|&nbsp;
+    <b>Prodi / Kelas:</b> ${mk.prodi} - ${mk.kelas}
+  `;
+  const tableHtml = `
+    <table class="print-table">
+      <thead>
+        <tr><th>No</th><th>Tanggal</th><th>Pert</th><th>Materi Perkuliahan</th><th>Metode Pembelajaran</th><th>Catatan</th></tr>
+      </thead>
+      <tbody>
+        ${jurs.map((j, i) => `<tr><td>${i + 1}</td><td>${j.tanggal}</td><td>Ke-${j.pertemuan}</td><td>${j.materi}</td><td>${j.metode}</td><td>${j.catatan || "-"}</td></tr>`).join("")}
+      </tbody>
+    </table>
+  `;
+  printDocument("JURNAL KEGIATAN MENGAJAR DOSEN", meta, tableHtml, dosen.nama);
+}
+
+function getGradeRowsForMk(mkId) {
+  const mk = state.matkuls.find(m => m.id === mkId);
+  if (!mk) return [];
+  const dosen = state.dosens.find(d => d.id === mk.dosenId) || { nama: "-" };
+  const students = state.students.filter(s => s.prodi === mk.prodi && s.kelas === mk.kelas);
+  return students.map((s, idx) => {
+    const g = state.grades.find(x => x.mkId === mkId && x.nim === s.nim);
+    const h = g ? g.kehadiran : getStudentAttendancePct(mkId, s.nim);
+    const t = g ? g.tugas : 0;
+    const m = g ? g.uts : 0;
+    const f = g ? g.uas : 0;
+    const calc = calculateFinalGrade(h, t, m, f);
+    return {
+      No: idx + 1,
+      NIM: s.nim,
+      "Nama Mahasantri": s.nama,
+      Prodi: mk.prodi,
+      Kelas: mk.kelas,
+      "Mata Kuliah": mk.nama,
+      "Dosen Pengampu": dosen.nama,
+      "Kehadiran (%)": h,
+      Tugas: t,
+      UTS: m,
+      UAS: f,
+      "Nilai Akhir": calc.angka.toFixed(2),
+      "Nilai Huruf": calc.huruf,
+      Bobot: calc.bobot.toFixed(2),
+      Predikat: calc.predikat
+    };
+  });
+}
+
+function printNilaiForMk(mkId) {
+  const mk = state.matkuls.find(m => m.id === mkId);
+  if (!mk) return;
+  const dosen = state.dosens.find(d => d.id === mk.dosenId) || { nama: "-" };
+  const rows = getGradeRowsForMk(mkId);
+  const meta = `
+    <b>Mata Kuliah:</b> ${mk.nama} (${mk.kode} - ${mk.sks} SKS) &nbsp;|&nbsp;
+    <b>Prodi/Kelas:</b> ${mk.prodi} - ${mk.kelas} &nbsp;|&nbsp;
+    <b>Dosen:</b> ${dosen.nama}
+  `;
+  const tableHtml = `
+    <table class="print-table">
+      <thead>
+        <tr><th>No</th><th>NIM</th><th>Nama Mahasantri</th><th>Hadir</th><th>Tugas</th><th>UTS</th><th>UAS</th><th>Nilai Akhir</th><th>Huruf</th><th>Predikat</th></tr>
+      </thead>
+      <tbody>
+        ${rows.map(r => `<tr><td>${r.No}</td><td>${r.NIM}</td><td>${r["Nama Mahasantri"]}</td><td>${r["Kehadiran (%)"]}</td><td>${r.Tugas}</td><td>${r.UTS}</td><td>${r.UAS}</td><td><b>${r["Nilai Akhir"]}</b></td><td><b>${r["Nilai Huruf"]}</b></td><td>${r.Predikat}</td></tr>`).join("")}
+      </tbody>
+    </table>
+  `;
+  printDocument("DAFTAR NILAI AKHIR MAHASANTRI", meta, tableHtml, dosen.nama);
+}
+
+// ============================================================================
+// PANEL DOSEN VIEWS
+// ============================================================================
+function getDosenMatkuls() {
+  return state.matkuls.filter(m => m.dosenId === currentUser.data.id);
+}
+
+function renderDosenDashboard(el) {
+  const myMks = getDosenMatkuls();
+  const myMkIds = myMks.map(m => m.id);
+  const myAtt = state.attendanceRecords.filter(r => myMkIds.includes(r.mkId));
+  const myJurnals = state.journals.filter(j => myMkIds.includes(j.mkId));
+
+  let totalMhs = 0;
+  myMks.forEach(mk => {
+    totalMhs += state.students.filter(s => s.prodi === mk.prodi && s.kelas === mk.kelas).length;
+  });
+
+  el.innerHTML = `
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:var(--primary-light); color:var(--primary);">📚</div>
+        <div>
+          <div class="text-xs text-muted font-semibold">Mata Kuliah Diampu</div>
+          <div style="font-size:1.5rem; font-weight:800;">${myMks.length}</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:var(--info-light); color:var(--info);">👥</div>
+        <div>
+          <div class="text-xs text-muted font-semibold">Total Mahasantri Kelas</div>
+          <div style="font-size:1.5rem; font-weight:800;">${totalMhs}</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:var(--accent-light); color:var(--accent);">✅</div>
+        <div>
+          <div class="text-xs text-muted font-semibold">Pertemuan Terabsen</div>
+          <div style="font-size:1.5rem; font-weight:800;">${myAtt.length}</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#f3e8ff; color:#7e22ce;">📖</div>
+        <div>
+          <div class="text-xs text-muted font-semibold">Jurnal Mengajar</div>
+          <div style="font-size:1.5rem; font-weight:800;">${myJurnals.length}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Daftar Mata Kuliah yang Diampu (${currentUser.data.nama})</div>
+        <button class="btn btn-primary btn-sm" onclick="navigateTo('dosen-absensi')">+ Mulai Absensi Sekarang</button>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Kode MK</th>
+              <th>Nama Mata Kuliah</th>
+              <th>SKS</th>
+              <th>Program Studi</th>
+              <th>Kelas</th>
+              <th>Jumlah Mahasantri</th>
+              <th>Aksi Cepat</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${myMks.length === 0 ? `<tr><td colspan="7" style="text-align:center; padding:1.5rem;">Belum ada mata kuliah yang ditugaskan oleh Admin.</td></tr>` :
+              myMks.map(mk => {
+                const cnt = state.students.filter(s => s.prodi === mk.prodi && s.kelas === mk.kelas).length;
+                return `
+                  <tr>
+                    <td><span class="badge badge-green">${mk.kode}</span></td>
+                    <td class="font-bold">${mk.nama}</td>
+                    <td>${mk.sks} SKS</td>
+                    <td>${mk.prodi}</td>
+                    <td><span class="badge ${mk.kelas === 'Ikhwan' ? 'badge-blue' : 'badge-purple'}">${mk.kelas}</span></td>
+                    <td>${cnt} Mahasantri</td>
+                    <td>
+                      <div class="flex gap-2">
+                        <button class="btn btn-primary btn-sm" onclick="navigateTo('dosen-absensi')">Absen</button>
+                        <button class="btn btn-outline btn-sm" onclick="navigateTo('dosen-nilai')">Nilai</button>
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              }).join("")
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// --- 2a, 2g, 2f: INPUT ABSENSI MAHASISWA + SEKALI KLIK HADIR SEMUA ---
+let selectedAttStatuses = {};
+
+function renderDosenAbsensi(el) {
+  const myMks = getDosenMatkuls();
+  const prodis = [...new Set(myMks.map(m => m.prodi))];
+  const todayStr = new Date().toISOString().slice(0, 10);
+
+  el.innerHTML = `
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Form Input Kehadiran Mahasantri</div>
+        <button type="button" class="btn btn-success btn-sm" onclick="markAllPresent()">
+          ✓ Sekali Klik Hadir Semua
+        </button>
+      </div>
+
+      <div class="grid-3 mb-4">
+        <div class="form-group">
+          <label class="form-label">1. Pilih Program Studi (Prodi)</label>
+          <select id="abs-prodi" class="form-control" onchange="onAbsProdiChange()">
+            <option value="">-- Semua Prodi Diampu --</option>
+            ${prodis.map(p => `<option value="${p}">${p}</option>`).join("")}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">2. Pilih Mata Kuliah & Kelas</label>
+          <select id="abs-mk" class="form-control" onchange="renderAbsStudentList()">
+            ${myMks.map(m => `<option value="${m.id}">${m.nama} (${m.prodi} - ${m.kelas})</option>`).join("")}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">3. Pertemuan Ke- & Tanggal</label>
+          <div class="flex gap-2">
+            <input type="number" id="abs-pertemuan" class="form-control" value="1" min="1" max="32" style="width:85px;" title="Pertemuan Ke">
+            <input type="date" id="abs-tanggal" class="form-control" value="${todayStr}">
+          </div>
+        </div>
+      </div>
+
+      <div id="abs-student-container"></div>
+    </div>
+  `;
+  renderAbsStudentList();
+}
+
+function onAbsProdiChange() {
+  const prodi = document.getElementById("abs-prodi").value;
+  const myMks = getDosenMatkuls().filter(m => !prodi || m.prodi === prodi);
+  const mkSelect = document.getElementById("abs-mk");
+  mkSelect.innerHTML = myMks.map(m => `<option value="${m.id}">${m.nama} (${m.prodi} - ${m.kelas})</option>`).join("");
+  renderAbsStudentList();
+}
+
+function renderAbsStudentList() {
+  const mkId = document.getElementById("abs-mk")?.value;
+  const container = document.getElementById("abs-student-container");
+  if (!mkId || !container) {
+    if (container) container.innerHTML = `<p class="text-muted">Belum ada mata kuliah yang tersedia.</p>`;
+    return;
+  }
+  const mk = state.matkuls.find(m => m.id === mkId);
+  const list = state.students.filter(s => s.prodi === mk.prodi && s.kelas === mk.kelas);
+
+  const existingPert = state.attendanceRecords.filter(r => r.mkId === mkId).length;
+  const pertInput = document.getElementById("abs-pertemuan");
+  if (pertInput && !pertInput.dataset.touched) {
+    pertInput.value = existingPert + 1;
+  }
+
+  selectedAttStatuses = {};
+  list.forEach(s => { selectedAttStatuses[s.nim] = "H"; });
+
+  container.innerHTML = `
+    <div class="flex items-center justify-between flex-wrap gap-2 mb-3" style="background:var(--primary-light); padding:0.75rem 1rem; border-radius:8px;">
+      <div class="text-sm font-bold" style="color:var(--primary-dark);">
+        Kelas: ${mk.prodi} (${mk.kelas}) • Mata Kuliah: ${mk.nama} (${list.length} Mahasantri)
+      </div>
+      <div class="text-xs font-semibold" id="abs-live-summary">Hadir: ${list.length} | Izin: 0 | Sakit: 0 | Alpa: 0</div>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:45px;">No</th>
+            <th style="width:120px;">NIM</th>
+            <th>Nama Lengkap Mahasantri</th>
+            <th>Status Kehadiran</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${list.map((s, idx) => `
+            <tr>
+              <td>${idx + 1}</td>
+              <td class="font-semibold">${s.nim}</td>
+              <td class="font-bold">${s.nama}</td>
+              <td>
+                <div class="att-group" id="att-row-${s.nim}">
+                  <span class="att-pill selected" data-val="H" onclick="setStudentAtt('${s.nim}', 'H')">Hadir (H)</span>
+                  <span class="att-pill" data-val="I" onclick="setStudentAtt('${s.nim}', 'I')">Izin (I)</span>
+                  <span class="att-pill" data-val="S" onclick="setStudentAtt('${s.nim}', 'S')">Sakit (S)</span>
+                  <span class="att-pill" data-val="A" onclick="setStudentAtt('${s.nim}', 'A')">Alpa (A)</span>
+                </div>
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-4 flex justify-between items-center flex-wrap gap-2">
+      <button type="button" class="btn btn-success" onclick="markAllPresent()">✓ Sekali Klik Hadir Semua</button>
+      <button type="button" class="btn btn-primary" onclick="saveAttendance()">💾 Simpan Absensi Pertemuan</button>
+    </div>
+  `;
+}
+
+function setStudentAtt(nim, status) {
+  selectedAttStatuses[nim] = status;
+  const row = document.getElementById("att-row-" + nim);
+  if (row) {
+    row.querySelectorAll(".att-pill").forEach(p => {
+      p.classList.toggle("selected", p.dataset.val === status);
+    });
+  }
+  updateAbsLiveSummary();
+}
+
+function markAllPresent() {
+  Object.keys(selectedAttStatuses).forEach(nim => setStudentAtt(nim, "H"));
+  showToast("Seluruh mahasantri ditandai HADIR (H).");
+}
+
+function updateAbsLiveSummary() {
+  const vals = Object.values(selectedAttStatuses);
+  const h = vals.filter(v => v === "H").length;
+  const i = vals.filter(v => v === "I").length;
+  const s = vals.filter(v => v === "S").length;
+  const a = vals.filter(v => v === "A").length;
+  const el = document.getElementById("abs-live-summary");
+  if (el) el.textContent = `Hadir: ${h} | Izin: ${i} | Sakit: ${s} | Alpa: ${a}`;
+}
+
+function saveAttendance() {
+  const mkId = document.getElementById("abs-mk").value;
+  const pertemuan = Number(document.getElementById("abs-pertemuan").value);
+  const tanggal = document.getElementById("abs-tanggal").value;
+  if (!mkId || !tanggal) { showToast("Lengkapi data pertemuan dan tanggal!"); return; }
+
+  const mk = state.matkuls.find(m => m.id === mkId);
+  const existingIdx = state.attendanceRecords.findIndex(r => r.mkId === mkId && r.pertemuan === pertemuan);
+
+  const record = {
+    id: existingIdx >= 0 ? state.attendanceRecords[existingIdx].id : "ATT-" + Date.now(),
+    mkId,
+    dosenId: currentUser.data.id,
+    prodi: mk.prodi,
+    kelas: mk.kelas,
+    pertemuan,
+    tanggal,
+    details: { ...selectedAttStatuses }
+  };
+
+  if (existingIdx >= 0) state.attendanceRecords[existingIdx] = record;
+  else state.attendanceRecords.push(record);
+
+  saveState();
+  showToast(`Absensi Pertemuan ke-${pertemuan} (${mk.nama}) berhasil disimpan!`);
+}
+
+// --- 2b, 2c, 2d: REKAP ABSEN, PRINT ABSEN, DOWNLOAD EXCEL & CSV ---
+function renderDosenRekapAbsen(el) {
+  const myMks = getDosenMatkuls();
+  el.innerHTML = `
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Rekapitulasi Kehadiran Mahasantri</div>
+        <div class="flex gap-2 flex-wrap">
+          <button class="btn btn-outline btn-sm" onclick="handleDosenPrintAbsen()">🖨️ Print Absen</button>
+          <button class="btn btn-success btn-sm" onclick="handleDosenExportAbsen('xlsx')">📥 Download Excel (.xlsx)</button>
+          <button class="btn btn-info btn-sm" onclick="handleDosenExportAbsen('csv')">📄 Download CSV</button>
+        </div>
+      </div>
+
+      <div class="form-group" style="max-width:420px;">
+        <label class="form-label">Pilih Mata Kuliah</label>
+        <select id="rekap-abs-mk" class="form-control" onchange="renderDosenRekapAbsenTable()">
+          ${myMks.map(m => `<option value="${m.id}">${m.nama} (${m.prodi} - ${m.kelas})</option>`).join("")}
+        </select>
+      </div>
+
+      <div id="rekap-abs-table-wrap"></div>
+    </div>
+  `;
+  renderDosenRekapAbsenTable();
+}
+
+function renderDosenRekapAbsenTable() {
+  const mkId = document.getElementById("rekap-abs-mk")?.value;
+  const wrap = document.getElementById("rekap-abs-table-wrap");
+  const data = buildRekapAbsenData(mkId);
+  if (!data || !wrap) return;
+
+  const { mk, students, recs } = data;
+  if (recs.length === 0) {
+    wrap.innerHTML = `<div style="padding:1.5rem; text-align:center; background:#f8fafc; border-radius:8px;" class="text-muted">Belum ada data absensi tersimpan untuk mata kuliah <b>${mk.nama}</b>.</div>`;
+    return;
+  }
+
+  wrap.innerHTML = `
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>NIM</th>
+            <th>Nama Mahasantri</th>
+            ${recs.map(r => `<th style="text-align:center;">P${r.pertemuan}<br><span style="font-size:0.65rem;font-weight:400;">${r.tanggal}</span></th>`).join("")}
+            <th style="text-align:center;">H</th>
+            <th style="text-align:center;">I</th>
+            <th style="text-align:center;">S</th>
+            <th style="text-align:center;">A</th>
+            <th style="text-align:center;">% Hadir</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${students.map((s, idx) => {
+            let h = 0, i = 0, sk = 0, a = 0;
+            const cells = recs.map(r => {
+              const st = r.details[s.nim] || "-";
+              if (st === "H") h++;
+              else if (st === "I") i++;
+              else if (st === "S") sk++;
+              else if (st === "A") a++;
+              const color = st === "H" ? "#166534" : st === "A" ? "#991b1b" : "#92400e";
+              return `<td style="text-align:center; font-weight:700; color:${color};">${st}</td>`;
+            }).join("");
+            const pct = Math.round((h / recs.length) * 100);
+            return `
+              <tr>
+                <td>${idx + 1}</td>
+                <td>${s.nim}</td>
+                <td class="font-bold">${s.nama}</td>
+                ${cells}
+                <td style="text-align:center; font-weight:700;">${h}</td>
+                <td style="text-align:center;">${i}</td>
+                <td style="text-align:center;">${sk}</td>
+                <td style="text-align:center; color:var(--danger); font-weight:700;">${a}</td>
+                <td style="text-align:center;"><span class="badge ${pct >= 75 ? 'badge-green' : 'badge-red'}">${pct}%</span></td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function handleDosenExportAbsen(type) {
+  const mkId = document.getElementById("rekap-abs-mk")?.value;
+  const mk = state.matkuls.find(m => m.id === mkId);
+  const rows = getAbsenExportRowsForMk(mkId);
+  if (!mk || rows.length === 0) { showToast("Belum ada data absensi untuk diunduh."); return; }
+  const fname = `Rekap_Absensi_${mk.nama.replace(/\s+/g, "_")}_${mk.prodi.replace(/\s+/g, "")}_${mk.kelas}`;
+  if (type === "xlsx") exportToExcel(rows, "Rekap Absensi", fname);
+  else exportToCSV(rows, fname);
+}
+
+function handleDosenPrintAbsen() {
+  const mkId = document.getElementById("rekap-abs-mk")?.value;
+  printAbsenForMk(mkId);
+}
+
+// --- 2e, 2f: JURNAL DOSEN + PRINT + DOWNLOAD EXCEL & CSV ---
+function renderDosenJurnal(el) {
+  const myMks = getDosenMatkuls();
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const myJurnals = state.journals.filter(j => j.dosenId === currentUser.data.id);
+
+  el.innerHTML = `
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Input Jurnal Perkuliahan Dosen</div>
+      </div>
+      <form onsubmit="saveDosenJurnal(event)">
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label">Mata Kuliah & Kelas</label>
+            <select id="jur-mk" class="form-control" required>
+              ${myMks.map(m => `<option value="${m.id}">${m.nama} (${m.prodi} - ${m.kelas})</option>`).join("")}
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pertemuan Ke-</label>
+            <input type="number" id="jur-pertemuan" class="form-control" value="${myJurnals.length + 1}" min="1" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tanggal Perkuliahan</label>
+            <input type="date" id="jur-tanggal" class="form-control" value="${todayStr}" required>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Pokok Bahasan / Materi Perkuliahan</label>
+            <input type="text" id="jur-materi" class="form-control" placeholder="Contoh: Konsep Alam Semesta dalam Perspektif Sains & Al-Qur'an" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Metode & Media Pembelajaran</label>
+            <input type="text" id="jur-metode" class="form-control" placeholder="Contoh: Ceramah Interaktif, Diskusi Kelompok, Slide PPT" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Catatan / Evaluasi Perkuliahan</label>
+          <input type="text" id="jur-catatan" class="form-control" placeholder="Opsional: Tugas terstruktur atau catatan kelas...">
+        </div>
+        <button type="submit" class="btn btn-primary">💾 Simpan Jurnal Mengajar</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Riwayat Jurnal Mengajar (${currentUser.data.nama})</div>
+        <div class="flex gap-2 flex-wrap">
+          <button class="btn btn-outline btn-sm" onclick="handleDosenPrintJurnal()">🖨️ Print Jurnal</button>
+          <button class="btn btn-success btn-sm" onclick="handleDosenExportJurnal('xlsx')">📥 Download Excel (.xlsx)</button>
+          <button class="btn btn-info btn-sm" onclick="handleDosenExportJurnal('csv')">📄 Download CSV</button>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Pert</th>
+              <th>Tanggal</th>
+              <th>Mata Kuliah</th>
+              <th>Prodi / Kelas</th>
+              <th>Materi Perkuliahan</th>
+              <th>Metode</th>
+              <th>Catatan</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${myJurnals.length === 0 ? `<tr><td colspan="8" style="text-align:center; padding:1.5rem;">Belum ada jurnal mengajar yang diisi.</td></tr>` :
+              myJurnals.map(j => {
+                const mk = state.matkuls.find(m => m.id === j.mkId) || { nama: "-", prodi: "-", kelas: "-" };
+                return `
+                  <tr>
+                    <td><span class="badge badge-green">Ke-${j.pertemuan}</span></td>
+                    <td>${j.tanggal}</td>
+                    <td class="font-bold">${mk.nama}</td>
+                    <td>${mk.prodi} (${mk.kelas})</td>
+                    <td>${j.materi}</td>
+                    <td>${j.metode}</td>
+                    <td>${j.catatan || "-"}</td>
+                    <td><button class="btn btn-danger btn-sm" onclick="deleteJurnal('${j.id}')">Hapus</button></td>
+                  </tr>
+                `;
+              }).join("")
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function saveDosenJurnal(e) {
+  e.preventDefault();
+  const mkId = document.getElementById("jur-mk").value;
+  const mk = state.matkuls.find(m => m.id === mkId);
+  if (!mk) return;
+
+  state.journals.push({
+    id: "JUR-" + Date.now(),
+    dosenId: currentUser.data.id,
+    mkId,
+    prodi: mk.prodi,
+    kelas: mk.kelas,
+    pertemuan: Number(document.getElementById("jur-pertemuan").value),
+    tanggal: document.getElementById("jur-tanggal").value,
+    materi: document.getElementById("jur-materi").value.trim(),
+    metode: document.getElementById("jur-metode").value.trim(),
+    catatan: document.getElementById("jur-catatan").value.trim()
+  });
+  saveState();
+  showToast("Jurnal mengajar berhasil disimpan!");
+  renderDosenJurnal(document.getElementById("main-content"));
+}
+
+function deleteJurnal(id) {
+  state.journals = state.journals.filter(j => j.id !== id);
+  saveState();
+  showToast("Jurnal dihapus.");
+  if (currentPage === "dosen-jurnal") renderDosenJurnal(document.getElementById("main-content"));
+}
+
+function handleDosenExportJurnal(type) {
+  const myJurnals = state.journals.filter(j => j.dosenId === currentUser.data.id);
+  if (myJurnals.length === 0) { showToast("Belum ada data jurnal."); return; }
+  const rows = myJurnals.map((j, i) => {
+    const mk = state.matkuls.find(m => m.id === j.mkId) || { nama: "-", prodi: "-", kelas: "-" };
+    return {
+      No: i + 1,
+      Dosen: currentUser.data.nama,
+      "Mata Kuliah": mk.nama,
+      Prodi: mk.prodi,
+      Kelas: mk.kelas,
+      "Pertemuan Ke": j.pertemuan,
+      Tanggal: j.tanggal,
+      "Materi Perkuliahan": j.materi,
+      Metode: j.metode,
+      Catatan: j.catatan || "-"
+    };
+  });
+  if (type === "xlsx") exportToExcel(rows, "Jurnal Dosen", "Jurnal_Mengajar_Dosen");
+  else exportToCSV(rows, "Jurnal_Mengajar_Dosen");
+}
+
+function handleDosenPrintJurnal() {
+  const myJurnals = state.journals.filter(j => j.dosenId === currentUser.data.id);
+  if (myJurnals.length === 0) { showToast("Belum ada data jurnal."); return; }
+  const meta = `<b>Nama Dosen:</b> ${currentUser.data.nama} &nbsp;|&nbsp; <b>NIDN:</b> ${currentUser.data.nidn || "-"}`;
+  const tableHtml = `
+    <table class="print-table">
+      <thead>
+        <tr><th>No</th><th>Tanggal</th><th>Pert</th><th>Mata Kuliah</th><th>Prodi/Kelas</th><th>Materi Perkuliahan</th><th>Metode</th></tr>
+      </thead>
+      <tbody>
+        ${myJurnals.map((j, i) => {
+          const mk = state.matkuls.find(m => m.id === j.mkId) || { nama: "-", prodi: "-", kelas: "-" };
+          return `<tr><td>${i + 1}</td><td>${j.tanggal}</td><td>Ke-${j.pertemuan}</td><td>${mk.nama}</td><td>${mk.prodi} (${mk.kelas})</td><td>${j.materi}</td><td>${j.metode}</td></tr>`;
+        }).join("")}
+      </tbody>
+    </table>
+  `;
+  printDocument("JURNAL KEGIATAN MENGAJAR DOSEN", meta, tableHtml, currentUser.data.nama);
+}
+
+// --- 2g (Nilai), 2h: INPUT NILAI MAHASISWA + LOGIKA KONVERSI + PRINT & DOWNLOAD ---
+function renderDosenNilai(el) {
+  const myMks = getDosenMatkuls();
+  const c = state.gradeCriteria;
+
+  el.innerHTML = `
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Input & Konversi Nilai Akhir Mahasantri</div>
+          <div class="text-xs text-muted mt-1">
+            Bobot Kriteria Aktif: <b>Kehadiran ${c.bobotKehadiran}%</b> | <b>Tugas ${c.bobotTugas}%</b> | <b>UTS ${c.bobotUTS}%</b> | <b>UAS ${c.bobotUAS}%</b>
+          </div>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button class="btn btn-outline btn-sm" onclick="handleDosenPrintNilai()">🖨️ Print Nilai</button>
+          <button class="btn btn-success btn-sm" onclick="handleDosenExportNilai('xlsx')">📥 Download Excel (.xlsx)</button>
+          <button class="btn btn-info btn-sm" onclick="handleDosenExportNilai('csv')">📄 Download CSV</button>
+        </div>
+      </div>
+
+      <div class="form-group" style="max-width:440px;">
+        <label class="form-label">Pilih Mata Kuliah & Kelas</label>
+        <select id="nilai-mk" class="form-control" onchange="renderDosenNilaiTable()">
+          ${myMks.map(m => `<option value="${m.id}">${m.nama} (${m.prodi} - ${m.kelas})</option>`).join("")}
+        </select>
+      </div>
+
+      <div id="nilai-table-wrap"></div>
+    </div>
+  `;
+  renderDosenNilaiTable();
+}
+
+function renderDosenNilaiTable() {
+  const mkId = document.getElementById("nilai-mk")?.value;
+  const wrap = document.getElementById("nilai-table-wrap");
+  if (!mkId || !wrap) return;
+  const mk = state.matkuls.find(m => m.id === mkId);
+  const students = state.students.filter(s => s.prodi === mk.prodi && s.kelas === mk.kelas);
+
+  wrap.innerHTML = `
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>NIM</th>
+            <th>Nama Mahasantri</th>
+            <th style="width:95px;">Hadir (%)</th>
+            <th style="width:95px;">Tugas</th>
+            <th style="width:95px;">UTS</th>
+            <th style="width:95px;">UAS</th>
+            <th style="text-align:center;">Nilai Akhir</th>
+            <th style="text-align:center;">Huruf</th>
+            <th style="text-align:center;">Bobot</th>
+            <th>Predikat</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${students.map((s, idx) => {
+            const saved = state.grades.find(g => g.mkId === mkId && g.nim === s.nim);
+            const autoAtt = getStudentAttendancePct(mkId, s.nim);
+            const hVal = saved ? saved.kehadiran : autoAtt;
+            const tVal = saved ? saved.tugas : 0;
+            const mVal = saved ? saved.uts : 0;
+            const fVal = saved ? saved.uas : 0;
+            const calc = calculateFinalGrade(hVal, tVal, mVal, fVal);
+            return `
+              <tr data-nim="${s.nim}">
+                <td>${idx + 1}</td>
+                <td>${s.nim}</td>
+                <td class="font-bold">${s.nama}</td>
+                <td><input type="number" class="form-control inp-h" min="0" max="100" step="0.1" value="${hVal}" oninput="recalcGradeRow('${s.nim}')"></td>
+                <td><input type="number" class="form-control inp-t" min="0" max="100" step="0.1" value="${tVal}" oninput="recalcGradeRow('${s.nim}')"></td>
+                <td><input type="number" class="form-control inp-m" min="0" max="100" step="0.1" value="${mVal}" oninput="recalcGradeRow('${s.nim}')"></td>
+                <td><input type="number" class="form-control inp-f" min="0" max="100" step="0.1" value="${fVal}" oninput="recalcGradeRow('${s.nim}')"></td>
+                <td style="text-align:center; font-weight:800;" class="out-angka">${calc.angka.toFixed(2)}</td>
+                <td style="text-align:center;"><span class="badge ${calc.huruf.startsWith('A') || calc.huruf.startsWith('B') ? 'badge-green' : calc.huruf.startsWith('C') ? 'badge-amber' : 'badge-red'} out-huruf">${calc.huruf}</span></td>
+                <td style="text-align:center; font-weight:700;" class="out-bobot">${calc.bobot.toFixed(2)}</td>
+                <td class="text-xs out-predikat">${calc.predikat}</td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 flex justify-between items-center">
+      <div class="text-xs text-muted">* Nilai kehadiran otomatis terisi dari persentase absensi pertemuan (dapat disesuaikan manual).</div>
+      <button class="btn btn-primary" onclick="saveDosenGrades()">💾 Simpan Semua Nilai</button>
+    </div>
+  `;
+}
+
+function recalcGradeRow(nim) {
+  const tr = document.querySelector(`tr[data-nim="${nim}"]`);
+  if (!tr) return;
+  const h = tr.querySelector(".inp-h").value;
+  const t = tr.querySelector(".inp-t").value;
+  const m = tr.querySelector(".inp-m").value;
+  const f = tr.querySelector(".inp-f").value;
+  const calc = calculateFinalGrade(h, t, m, f);
+  tr.querySelector(".out-angka").textContent = calc.angka.toFixed(2);
+  const badge = tr.querySelector(".out-huruf");
+  badge.textContent = calc.huruf;
+  badge.className = `badge ${calc.huruf.startsWith('A') || calc.huruf.startsWith('B') ? 'badge-green' : calc.huruf.startsWith('C') ? 'badge-amber' : 'badge-red'} out-huruf`;
+  tr.querySelector(".out-bobot").textContent = calc.bobot.toFixed(2);
+  tr.querySelector(".out-predikat").textContent = calc.predikat;
+}
+
+function saveDosenGrades() {
+  const mkId = document.getElementById("nilai-mk").value;
+  const mk = state.matkuls.find(m => m.id === mkId);
+  if (!mk) return;
+
+  document.querySelectorAll("#nilai-table-wrap tbody tr[data-nim]").forEach(tr => {
+    const nim = tr.dataset.nim;
+    const h = Number(tr.querySelector(".inp-h").value) || 0;
+    const t = Number(tr.querySelector(".inp-t").value) || 0;
+    const m = Number(tr.querySelector(".inp-m").value) || 0;
+    const f = Number(tr.querySelector(".inp-f").value) || 0;
+    const calc = calculateFinalGrade(h, t, m, f);
+
+    const idx = state.grades.findIndex(g => g.mkId === mkId && g.nim === nim);
+    const entry = {
+      id: idx >= 0 ? state.grades[idx].id : "GRD-" + mkId + "-" + nim,
+      mkId,
+      dosenId: currentUser.data.id,
+      nim,
+      kehadiran: h,
+      tugas: t,
+      uts: m,
+      uas: f,
+      nilaiAkhir: calc.angka,
+      huruf: calc.huruf,
+      bobot: calc.bobot,
+      predikat: calc.predikat
+    };
+    if (idx >= 0) state.grades[idx] = entry;
+    else state.grades.push(entry);
+  });
+
+  saveState();
+  showToast(`Nilai mata kuliah ${mk.nama} berhasil disimpan!`);
+}
+
+function handleDosenExportNilai(type) {
+  const mkId = document.getElementById("nilai-mk")?.value;
+  const mk = state.matkuls.find(m => m.id === mkId);
+  if (!mk) return;
+  const rows = getGradeRowsForMk(mkId);
+  const fname = `Daftar_Nilai_${mk.nama.replace(/\s+/g, "_")}_${mk.prodi.replace(/\s+/g, "")}_${mk.kelas}`;
+  if (type === "xlsx") exportToExcel(rows, "Nilai Mahasiswa", fname);
+  else exportToCSV(rows, fname);
+}
+
+function handleDosenPrintNilai() {
+  const mkId = document.getElementById("nilai-mk")?.value;
+  printNilaiForMk(mkId);
+}
+
+// ============================================================================
+// PANEL ADMIN VIEWS
+// ============================================================================
+function renderAdminDashboard(el) {
+  el.innerHTML = `
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:var(--primary-light); color:var(--primary);">👨‍🏫</div>
+        <div>
+          <div class="text-xs text-muted font-semibold">Total Dosen Aktif</div>
+          <div style="font-size:1.5rem; font-weight:800;">${state.dosens.length}</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:var(--info-light); color:var(--info);">👥</div>
+        <div>
+          <div class="text-xs text-muted font-semibold">Total Mahasantri</div>
+          <div style="font-size:1.5rem; font-weight:800;">${state.students.length}</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:var(--accent-light); color:var(--accent);">📚</div>
+        <div>
+          <div class="text-xs text-muted font-semibold">Mata Kuliah Terdaftar</div>
+          <div style="font-size:1.5rem; font-weight:800;">${state.matkuls.length}</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#f3e8ff; color:#7e22ce;">📝</div>
+        <div>
+          <div class="text-xs text-muted font-semibold">Total Jurnal Perkuliahan</div>
+          <div style="font-size:1.5rem; font-weight:800;">${state.journals.length}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Sebaran Mahasantri per Prodi & Kelas</div></div>
+        <div class="table-responsive">
+          <table>
+            <thead><tr><th>Program Studi</th><th>Kelas</th><th>Jumlah Mahasantri</th></tr></thead>
+            <tbody>
+              ${["S1 PAI", "S1 HES"].map(p => ["Ikhwan", "Akhwat"].map(k => {
+                const cnt = state.students.filter(s => s.prodi === p && s.kelas === k).length;
+                return `<tr><td class="font-bold">${p}</td><td><span class="badge ${k === 'Ikhwan' ? 'badge-blue' : 'badge-purple'}">${k}</span></td><td><b>${cnt}</b> Mahasantri</td></tr>`;
+              }).join("")).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Ringkasan Laporan Mengajar Dosen</div>
+          <button class="btn btn-primary btn-sm" onclick="navigateTo('admin-laporan-dosen')">Buka Kelola Laporan →</button>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead><tr><th>Nama Dosen</th><th>MK Diampu</th><th>Absensi</th><th>Jurnal</th></tr></thead>
+            <tbody>
+              ${state.dosens.map(d => {
+                const mks = state.matkuls.filter(m => m.dosenId === d.id).length;
+                const atts = state.attendanceRecords.filter(a => a.dosenId === d.id).length;
+                const jurs = state.journals.filter(j => j.dosenId === d.id).length;
+                return `<tr><td class="font-bold">${d.nama}</td><td>${mks} MK</td><td>${atts} Pert</td><td>${jurs} Jurnal</td></tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// KELOLA LAPORAN DOSEN (PER NAMA DOSEN & MATA KULIAH: LIHAT, PRINT, EXCEL, CSV)
+// ============================================================================
+function renderAdminLaporanDosen(el) {
+  el.innerHTML = `
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Kelola Laporan Akademik per Dosen & Mata Kuliah</div>
+          <div class="text-xs text-muted mt-1">Pilih kategori laporan di bawah untuk melihat detail, mencetak berkop resmi, atau mengunduh Excel/CSV per mata kuliah dosen.</div>
+        </div>
+        <div style="min-width:240px;">
+          <select id="lap-filter-dosen" class="form-control" onchange="renderAdminLaporanTable()">
+            <option value="">-- Semua Nama Dosen --</option>
+            ${state.dosens.map(d => `<option value="${d.id}">${d.nama}</option>`).join("")}
+          </select>
+        </div>
+      </div>
+
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab-btn ${adminLaporanSubTab === 'absensi' ? 'active' : ''}" onclick="switchAdminLaporanTab('absensi')">
+          📅 1. Laporan Absensi Dosen
+        </button>
+        <button type="button" class="sub-tab-btn ${adminLaporanSubTab === 'jurnal' ? 'active' : ''}" onclick="switchAdminLaporanTab('jurnal')">
+          📖 2. Laporan Jurnal Mengajar
+        </button>
+        <button type="button" class="sub-tab-btn ${adminLaporanSubTab === 'nilai' ? 'active' : ''}" onclick="switchAdminLaporanTab('nilai')">
+          🎓 3. Laporan Rekap Nilai
+        </button>
+      </div>
+
+      <div id="admin-laporan-table-wrap"></div>
+    </div>
+  `;
+  renderAdminLaporanTable();
+}
+
+function switchAdminLaporanTab(tab) {
+  adminLaporanSubTab = tab;
+  renderAdminLaporanDosen(document.getElementById("main-content"));
+}
+
+function renderAdminLaporanTable() {
+  const dosenFilter = document.getElementById("lap-filter-dosen")?.value || "";
+  const wrap = document.getElementById("admin-laporan-table-wrap");
+  if (!wrap) return;
+
+  const listMk = state.matkuls.filter(m => !dosenFilter || m.dosenId === dosenFilter);
+
+  if (listMk.length === 0) {
+    wrap.innerHTML = `<div style="padding:1.5rem; text-align:center;" class="text-muted">Belum ada data mata kuliah / dosen terdaftar.</div>`;
+    return;
+  }
+
+  if (adminLaporanSubTab === "absensi") {
+    wrap.innerHTML = `
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Dosen</th>
+              <th>Mata Kuliah Absensi</th>
+              <th>Prodi / Kelas</th>
+              <th>Total Pertemuan</th>
+              <th>Aksi Laporan Absensi</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${listMk.map((mk, i) => {
+              const d = state.dosens.find(x => x.id === mk.dosenId) || { nama: "-" };
+              const recs = state.attendanceRecords.filter(r => r.mkId === mk.id);
+              return `
+                <tr>
+                  <td>${i + 1}</td>
+                  <td class="font-bold">${d.nama}</td>
+                  <td><span class="badge badge-green">${mk.kode}</span> <b>${mk.nama}</b></td>
+                  <td>${mk.prodi} (${mk.kelas})</td>
+                  <td><span class="badge ${recs.length > 0 ? 'badge-blue' : 'badge-amber'}">${recs.length} Pertemuan</span></td>
+                  <td>
+                    <div class="flex gap-2 flex-wrap">
+                      <button class="btn btn-primary btn-sm" onclick="adminViewDetailAbsen('${mk.id}')">👁️ Lihat Absen</button>
+                      <button class="btn btn-outline btn-sm" onclick="printAbsenForMk('${mk.id}')">🖨️ Print</button>
+                      <button class="btn btn-success btn-sm" onclick="adminDownloadAbsenMk('${mk.id}', 'xlsx')">📥 Excel</button>
+                      <button class="btn btn-info btn-sm" onclick="adminDownloadAbsenMk('${mk.id}', 'csv')">📄 CSV</button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else if (adminLaporanSubTab === "jurnal") {
+    wrap.innerHTML = `
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Dosen</th>
+              <th>Mata Kuliah Jurnal</th>
+              <th>Prodi / Kelas</th>
+              <th>Jumlah Jurnal</th>
+              <th>Aksi Laporan Jurnal</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${listMk.map((mk, i) => {
+              const d = state.dosens.find(x => x.id === mk.dosenId) || { nama: "-" };
+              const jurs = state.journals.filter(j => j.mkId === mk.id);
+              return `
+                <tr>
+                  <td>${i + 1}</td>
+                  <td class="font-bold">${d.nama}</td>
+                  <td><span class="badge badge-green">${mk.kode}</span> <b>${mk.nama}</b></td>
+                  <td>${mk.prodi} (${mk.kelas})</td>
+                  <td><span class="badge ${jurs.length > 0 ? 'badge-blue' : 'badge-amber'}">${jurs.length} Jurnal</span></td>
+                  <td>
+                    <div class="flex gap-2 flex-wrap">
+                      <button class="btn btn-primary btn-sm" onclick="adminViewDetailJurnal('${mk.id}')">👁️ Lihat Jurnal</button>
+                      <button class="btn btn-outline btn-sm" onclick="printJurnalForMk('${mk.id}')">🖨️ Print</button>
+                      <button class="btn btn-success btn-sm" onclick="adminDownloadJurnalMk('${mk.id}', 'xlsx')">📥 Excel</button>
+                      <button class="btn btn-info btn-sm" onclick="adminDownloadJurnalMk('${mk.id}', 'csv')">📄 CSV</button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else {
+    wrap.innerHTML = `
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Dosen</th>
+              <th>Mata Kuliah Penilaian</th>
+              <th>Prodi / Kelas</th>
+              <th>Status Input Nilai</th>
+              <th>Aksi Laporan Nilai</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${listMk.map((mk, i) => {
+              const d = state.dosens.find(x => x.id === mk.dosenId) || { nama: "-" };
+              const totalMhs = state.students.filter(s => s.prodi === mk.prodi && s.kelas === mk.kelas).length;
+              const gradedCount = state.grades.filter(g => g.mkId === mk.id).length;
+              return `
+                <tr>
+                  <td>${i + 1}</td>
+                  <td class="font-bold">${d.nama}</td>
+                  <td><span class="badge badge-green">${mk.kode}</span> <b>${mk.nama}</b></td>
+                  <td>${mk.prodi} (${mk.kelas})</td>
+                  <td><span class="badge ${gradedCount > 0 ? 'badge-green' : 'badge-amber'}">${gradedCount} / ${totalMhs} Ternilai</span></td>
+                  <td>
+                    <div class="flex gap-2 flex-wrap">
+                      <button class="btn btn-primary btn-sm" onclick="adminViewDetailNilai('${mk.id}')">👁️ Lihat Nilai</button>
+                      <button class="btn btn-outline btn-sm" onclick="printNilaiForMk('${mk.id}')">🖨️ Print</button>
+                      <button class="btn btn-success btn-sm" onclick="adminDownloadNilaiMk('${mk.id}', 'xlsx')">📥 Excel</button>
+                      <button class="btn btn-info btn-sm" onclick="adminDownloadNilaiMk('${mk.id}', 'csv')">📄 CSV</button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+}
+
+// Modal Viewers & Downloads per MK for Admin
+function adminViewDetailAbsen(mkId) {
+  const data = buildRekapAbsenData(mkId);
+  if (!data) return;
+  const { mk, dosen, students, recs } = data;
+
+  let bodyHtml = "";
+  if (recs.length === 0) {
+    bodyHtml = `<div style="padding:1.5rem; text-align:center;" class="text-muted">Belum ada pertemuan yang diabsen oleh dosen <b>${dosen.nama}</b> pada mata kuliah ini.</div>`;
+  } else {
+    bodyHtml = `
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th><th>NIM</th><th>Nama Mahasantri</th>
+              ${recs.map(r => `<th style="text-align:center;">P${r.pertemuan}<br><span style="font-size:0.65rem;font-weight:400;">${r.tanggal}</span></th>`).join("")}
+              <th style="text-align:center;">H</th><th style="text-align:center;">I</th><th style="text-align:center;">S</th><th style="text-align:center;">A</th><th style="text-align:center;">%</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${students.map((s, idx) => {
+              let h = 0, i = 0, sk = 0, a = 0;
+              const cells = recs.map(r => {
+                const st = r.details[s.nim] || "-";
+                if (st === "H") h++; else if (st === "I") i++; else if (st === "S") sk++; else if (st === "A") a++;
+                const color = st === "H" ? "#166534" : st === "A" ? "#991b1b" : "#92400e";
+                return `<td style="text-align:center; font-weight:700; color:${color};">${st}</td>`;
+              }).join("");
+              const pct = Math.round((h / recs.length) * 100);
+              return `<tr><td>${idx + 1}</td><td>${s.nim}</td><td class="font-bold">${s.nama}</td>${cells}<td style="text-align:center;font-weight:700;">${h}</td><td style="text-align:center;">${i}</td><td style="text-align:center;">${sk}</td><td style="text-align:center;color:var(--danger);font-weight:700;">${a}</td><td style="text-align:center;"><span class="badge ${pct >= 75 ? 'badge-green' : 'badge-red'}">${pct}%</span></td></tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  const footerHtml = `
+    <div class="flex gap-2 flex-wrap">
+      <button class="btn btn-outline btn-sm" onclick="printAbsenForMk('${mkId}')">🖨️ Print Absen</button>
+      <button class="btn btn-success btn-sm" onclick="adminDownloadAbsenMk('${mkId}', 'xlsx')">📥 Download Excel</button>
+      <button class="btn btn-info btn-sm" onclick="adminDownloadAbsenMk('${mkId}', 'csv')">📄 Download CSV</button>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="closeModal()">Tutup</button>
+  `;
+  openModal(`Rekap Absensi: ${mk.nama}`, `Dosen: ${dosen.nama} • Kelas: ${mk.prodi} (${mk.kelas})`, bodyHtml, footerHtml);
+}
+
+function adminDownloadAbsenMk(mkId, type) {
+  const mk = state.matkuls.find(m => m.id === mkId);
+  const rows = getAbsenExportRowsForMk(mkId);
+  if (!mk || rows.length === 0) { showToast("Belum ada data absensi untuk diunduh."); return; }
+  const fname = `Absensi_${mk.nama.replace(/\s+/g, "_")}_${mk.prodi.replace(/\s+/g, "")}_${mk.kelas}`;
+  if (type === "xlsx") exportToExcel(rows, "Absensi", fname);
+  else exportToCSV(rows, fname);
+}
+
+function adminViewDetailJurnal(mkId) {
+  const mk = state.matkuls.find(m => m.id === mkId);
+  if (!mk) return;
+  const dosen = state.dosens.find(d => d.id === mk.dosenId) || { nama: "-" };
+  const jurs = state.journals.filter(j => j.mkId === mkId).sort((a, b) => a.pertemuan - b.pertemuan);
+
+  let bodyHtml = "";
+  if (jurs.length === 0) {
+    bodyHtml = `<div style="padding:1.5rem; text-align:center;" class="text-muted">Belum ada jurnal perkuliahan yang diisi oleh dosen <b>${dosen.nama}</b> pada mata kuliah ini.</div>`;
+  } else {
+    bodyHtml = `
+      <div class="table-responsive">
+        <table>
+          <thead><tr><th>Pert</th><th>Tanggal</th><th>Materi Perkuliahan</th><th>Metode</th><th>Catatan</th></tr></thead>
+          <tbody>
+            ${jurs.map(j => `
+              <tr>
+                <td><span class="badge badge-green">Ke-${j.pertemuan}</span></td>
+                <td>${j.tanggal}</td>
+                <td class="font-bold">${j.materi}</td>
+                <td>${j.metode}</td>
+                <td>${j.catatan || "-"}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  const footerHtml = `
+    <div class="flex gap-2 flex-wrap">
+      <button class="btn btn-outline btn-sm" onclick="printJurnalForMk('${mkId}')">🖨️ Print Jurnal</button>
+      <button class="btn btn-success btn-sm" onclick="adminDownloadJurnalMk('${mkId}', 'xlsx')">📥 Download Excel</button>
+      <button class="btn btn-info btn-sm" onclick="adminDownloadJurnalMk('${mkId}', 'csv')">📄 Download CSV</button>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="closeModal()">Tutup</button>
+  `;
+  openModal(`Jurnal Mengajar: ${mk.nama}`, `Dosen: ${dosen.nama} • Kelas: ${mk.prodi} (${mk.kelas})`, bodyHtml, footerHtml);
+}
+
+function adminDownloadJurnalMk(mkId, type) {
+  const mk = state.matkuls.find(m => m.id === mkId);
+  const rows = getJurnalExportRowsForMk(mkId);
+  if (!mk || rows.length === 0) { showToast("Belum ada data jurnal untuk diunduh."); return; }
+  const fname = `Jurnal_${mk.nama.replace(/\s+/g, "_")}_${mk.prodi.replace(/\s+/g, "")}_${mk.kelas}`;
+  if (type === "xlsx") exportToExcel(rows, "Jurnal Mengajar", fname);
+  else exportToCSV(rows, fname);
+}
+
+function adminViewDetailNilai(mkId) {
+  const mk = state.matkuls.find(m => m.id === mkId);
+  if (!mk) return;
+  const dosen = state.dosens.find(d => d.id === mk.dosenId) || { nama: "-" };
+  const rows = getGradeRowsForMk(mkId);
+
+  const bodyHtml = `
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr><th>No</th><th>NIM</th><th>Nama Mahasantri</th><th>Hadir</th><th>Tugas</th><th>UTS</th><th>UAS</th><th>Nilai Akhir</th><th>Huruf</th><th>Predikat</th></tr>
+        </thead>
+        <tbody>
+          ${rows.map(r => `
+            <tr>
+              <td>${r.No}</td>
+              <td>${r.NIM}</td>
+              <td class="font-bold">${r["Nama Mahasantri"]}</td>
+              <td>${r["Kehadiran (%)"]}%</td>
+              <td>${r.Tugas}</td>
+              <td>${r.UTS}</td>
+              <td>${r.UAS}</td>
+              <td class="font-bold">${r["Nilai Akhir"]}</td>
+              <td><span class="badge ${r["Nilai Huruf"].startsWith('A') || r["Nilai Huruf"].startsWith('B') ? 'badge-green' : r["Nilai Huruf"].startsWith('C') ? 'badge-amber' : 'badge-red'}">${r["Nilai Huruf"]}</span></td>
+              <td class="text-xs">${r.Predikat}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  const footerHtml = `
+    <div class="flex gap-2 flex-wrap">
+      <button class="btn btn-outline btn-sm" onclick="printNilaiForMk('${mkId}')">🖨️ Print Nilai</button>
+      <button class="btn btn-success btn-sm" onclick="adminDownloadNilaiMk('${mkId}', 'xlsx')">📥 Download Excel</button>
+      <button class="btn btn-info btn-sm" onclick="adminDownloadNilaiMk('${mkId}', 'csv')">📄 Download CSV</button>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="closeModal()">Tutup</button>
+  `;
+  openModal(`Daftar Nilai: ${mk.nama}`, `Dosen: ${dosen.nama} • Kelas: ${mk.prodi} (${mk.kelas})`, bodyHtml, footerHtml);
+}
+
+function adminDownloadNilaiMk(mkId, type) {
+  const mk = state.matkuls.find(m => m.id === mkId);
+  const rows = getGradeRowsForMk(mkId);
+  if (!mk || rows.length === 0) { showToast("Belum ada data nilai untuk diunduh."); return; }
+  const fname = `Nilai_${mk.nama.replace(/\s+/g, "_")}_${mk.prodi.replace(/\s+/g, "")}_${mk.kelas}`;
+  if (type === "xlsx") exportToExcel(rows, "Daftar Nilai", fname);
+  else exportToCSV(rows, fname);
+}
+
+// --- 3A & 3B: AKUN DOSEN & MATA KULIAH ---
+function renderAdminDosen(el) {
+  el.innerHTML = `
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><div class="card-title">3A. Tambah Akun & Password Dosen</div></div>
+        <form onsubmit="addDosenAccount(event)">
+          <div class="form-group">
+            <label class="form-label">Nama Lengkap & Gelar Dosen</label>
+            <input type="text" id="adm-dosen-nama" class="form-control" placeholder="Contoh: Andi Fitriani, S.Si., M.Pd." required>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">NIDN / NIY</label>
+              <input type="text" id="adm-dosen-nidn" class="form-control" placeholder="0915048801">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Username Login</label>
+              <input type="text" id="adm-dosen-user" class="form-control" placeholder="fitriani" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password Login</label>
+            <input type="text" id="adm-dosen-pass" class="form-control" placeholder="Minimal 6 karakter" required>
+          </div>
+          <button type="submit" class="btn btn-primary">+ Simpan Akun Dosen</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">3B. Tambah Mata Kuliah & Plotting Dosen</div></div>
+        <form onsubmit="addMatkul(event)">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Kode Mata Kuliah</label>
+              <input type="text" id="adm-mk-kode" class="form-control" placeholder="PAI103" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">SKS</label>
+              <input type="number" id="adm-mk-sks" class="form-control" value="2" min="1" max="6" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nama Mata Kuliah</label>
+            <input type="text" id="adm-mk-nama" class="form-control" placeholder="Contoh: Ilmu Alamiah Dasar" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dosen Pengampu</label>
+            <select id="adm-mk-dosen" class="form-control" required>
+              ${state.dosens.map(d => `<option value="${d.id}">${d.nama}</option>`).join("")}
+            </select>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Program Studi</label>
+              <select id="adm-mk-prodi" class="form-control" required>
+                ${state.prodiList.map(p => `<option value="${p.nama.includes('PAI') ? 'S1 PAI' : p.nama.includes('HES') ? 'S1 HES' : p.kode}">${p.nama}</option>`).join("")}
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kelas</label>
+              <select id="adm-mk-kelas" class="form-control" required>
+                <option value="Ikhwan">Ikhwan</option>
+                <option value="Akhwat">Akhwat</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-accent">+ Tambahkan Mata Kuliah</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">Daftar Akun Dosen Terdaftar</div></div>
+      <div class="table-responsive">
+        <table>
+          <thead><tr><th>No</th><th>Nama Dosen</th><th>NIDN</th><th>Username</th><th>Password</th><th>Aksi</th></tr></thead>
+          <tbody>
+            ${state.dosens.map((d, i) => `
+              <tr>
+                <td>${i + 1}</td>
+                <td class="font-bold">${d.nama}</td>
+                <td>${d.nidn || "-"}</td>
+                <td><code>${d.username}</code></td>
+                <td><code>${d.password}</code></td>
+                <td><button class="btn btn-danger btn-sm" onclick="deleteDosen('${d.id}')">Hapus</button></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">Daftar Mata Kuliah & Dosen Pengampu</div></div>
+      <div class="table-responsive">
+        <table>
+          <thead><tr><th>Kode</th><th>Mata Kuliah</th><th>SKS</th><th>Dosen Pengampu</th><th>Prodi</th><th>Kelas</th><th>Aksi</th></tr></thead>
+          <tbody>
+            ${state.matkuls.map(m => {
+              const d = state.dosens.find(x => x.id === m.dosenId);
+              return `
+                <tr>
+                  <td><span class="badge badge-green">${m.kode}</span></td>
+                  <td class="font-bold">${m.nama}</td>
+                  <td>${m.sks}</td>
+                  <td>${d ? d.nama : "-"}</td>
+                  <td>${m.prodi}</td>
+                  <td><span class="badge ${m.kelas === 'Ikhwan' ? 'badge-blue' : 'badge-purple'}">${m.kelas}</span></td>
+                  <td><button class="btn btn-danger btn-sm" onclick="deleteMatkul('${m.id}')">Hapus</button></td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function addDosenAccount(e) {
+  e.preventDefault();
+  const nama = document.getElementById("adm-dosen-nama").value.trim();
+  const nidn = document.getElementById("adm-dosen-nidn").value.trim();
+  const username = document.getElementById("adm-dosen-user").value.trim();
+  const password = document.getElementById("adm-dosen-pass").value.trim();
+
+  if (state.dosens.some(d => d.username.toLowerCase() === username.toLowerCase())) {
+    showToast("Username sudah digunakan!"); return;
+  }
+  state.dosens.push({ id: "D-" + Date.now(), nama, nidn, username, password });
+  saveState();
+  showToast("Akun dosen berhasil dibuat!");
+  renderAdminDosen(document.getElementById("main-content"));
+}
+
+function deleteDosen(id) {
+  state.dosens = state.dosens.filter(d => d.id !== id);
+  saveState();
+  showToast("Akun dosen dihapus.");
+  renderAdminDosen(document.getElementById("main-content"));
+}
+
+function addMatkul(e) {
+  e.preventDefault();
+  state.matkuls.push({
+    id: "MK-" + Date.now(),
+    kode: document.getElementById("adm-mk-kode").value.trim(),
+    nama: document.getElementById("adm-mk-nama").value.trim(),
+    sks: Number(document.getElementById("adm-mk-sks").value),
+    dosenId: document.getElementById("adm-mk-dosen").value,
+    prodi: document.getElementById("adm-mk-prodi").value,
+    kelas: document.getElementById("adm-mk-kelas").value
+  });
+  saveState();
+  showToast("Mata kuliah berhasil ditambahkan!");
+  renderAdminDosen(document.getElementById("main-content"));
+}
+
+function deleteMatkul(id) {
+  state.matkuls = state.matkuls.filter(m => m.id !== id);
+  saveState();
+  showToast("Mata kuliah dihapus.");
+  renderAdminDosen(document.getElementById("main-content"));
+}
+
+// --- 3C: DAFTAR MAHASANTRI & IMPORT EXCEL ---
+function renderAdminMahasiswa(el) {
+  el.innerHTML = `
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Tambah Mahasantri Manual</div></div>
+        <form onsubmit="addManualStudent(event)">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">NIM Mahasantri</label>
+              <input type="text" id="mhs-nim" class="form-control" placeholder="T1126091" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nama Lengkap</label>
+              <input type="text" id="mhs-nama" class="form-control" placeholder="Nama lengkap..." required>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Program Studi</label>
+              <select id="mhs-prodi" class="form-control">
+                <option value="S1 PAI">S1 PAI</option>
+                <option value="S1 HES">S1 HES</option>
+                ${state.prodiList.filter(p => !p.nama.includes('PAI') && !p.nama.includes('HES')).map(p => `<option value="${p.kode}">${p.nama}</option>`).join("")}
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kelas</label>
+              <select id="mhs-kelas" class="form-control">
+                <option value="Ikhwan">Ikhwan</option>
+                <option value="Akhwat">Akhwat</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">+ Tambah Mahasantri</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Import Mahasantri via Excel (.xlsx / .xls)</div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="downloadTemplateExcelMhs()">📥 Download Template Excel</button>
+        </div>
+        <p class="text-xs text-muted mb-3">
+          Unggah file Excel berisi kolom <b>NIM</b>, <b>NAMA</b>, <b>PRODI</b> (S1 PAI / S1 HES), dan <b>KELAS</b> (Ikhwan / Akhwat).
+        </p>
+        <div class="grid-2 mb-2">
+          <div class="form-group">
+            <label class="form-label">Default Prodi (jika kolom Prodi kosong)</label>
+            <select id="imp-default-prodi" class="form-control">
+              <option value="S1 PAI">S1 PAI</option>
+              <option value="S1 HES">S1 HES</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Default Kelas (jika kolom Kelas kosong)</label>
+            <select id="imp-default-kelas" class="form-control">
+              <option value="Ikhwan">Ikhwan</option>
+              <option value="Akhwat">Akhwat</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <input type="file" id="mhs-excel-file" accept=".xlsx,.xls,.csv" class="form-control" onchange="handleImportExcelStudents(event)">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Daftar Mahasantri Aktif (${state.students.length} Orang)</div>
+        <div class="flex gap-2">
+          <select id="filter-mhs-prodi" class="form-control" style="width:auto;" onchange="filterAdminMhsTable()">
+            <option value="">Semua Prodi</option>
+            <option value="S1 PAI">S1 PAI</option>
+            <option value="S1 HES">S1 HES</option>
+          </select>
+          <select id="filter-mhs-kelas" class="form-control" style="width:auto;" onchange="filterAdminMhsTable()">
+            <option value="">Semua Kelas</option>
+            <option value="Ikhwan">Ikhwan</option>
+            <option value="Akhwat">Akhwat</option>
+          </select>
+        </div>
+      </div>
+      <div id="admin-mhs-table-wrap"></div>
+    </div>
+  `;
+  filterAdminMhsTable();
+}
+
+function filterAdminMhsTable() {
+  const p = document.getElementById("filter-mhs-prodi")?.value || "";
+  const k = document.getElementById("filter-mhs-kelas")?.value || "";
+  const list = state.students.filter(s => (!p || s.prodi === p) && (!k || s.kelas === k));
+  const wrap = document.getElementById("admin-mhs-table-wrap");
+  if (!wrap) return;
+
+  wrap.innerHTML = `
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>No</th><th>NIM</th><th>Nama Lengkap</th><th>Prodi</th><th>Kelas</th><th>Aksi</th></tr></thead>
+        <tbody>
+          ${list.map((s, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td class="font-semibold">${s.nim}</td>
+              <td class="font-bold">${s.nama}</td>
+              <td>${s.prodi}</td>
+              <td><span class="badge ${s.kelas === 'Ikhwan' ? 'badge-blue' : 'badge-purple'}">${s.kelas}</span></td>
+              <td><button class="btn btn-danger btn-sm" onclick="deleteStudent('${s.nim}')">Hapus</button></td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function addManualStudent(e) {
+  e.preventDefault();
+  const nim = document.getElementById("mhs-nim").value.trim();
+  const nama = document.getElementById("mhs-nama").value.trim();
+  const prodi = document.getElementById("mhs-prodi").value;
+  const kelas = document.getElementById("mhs-kelas").value;
+
+  if (state.students.some(s => s.nim === nim)) { showToast("NIM sudah terdaftar!"); return; }
+  state.students.push({ nim, nama, prodi, kelas });
+  saveState();
+  showToast("Mahasantri berhasil ditambahkan!");
+  renderAdminMahasiswa(document.getElementById("main-content"));
+}
+
+function deleteStudent(nim) {
+  state.students = state.students.filter(s => s.nim !== nim);
+  saveState();
+  showToast("Data mahasantri dihapus.");
+  filterAdminMhsTable();
+}
+
+function downloadTemplateExcelMhs() {
+  const sample = [
+    { NIM: "T1126091", NAMA: "MUHAMMAD ZAYD", PRODI: "S1 PAI", KELAS: "Ikhwan" },
+    { NIM: "T1126092", NAMA: "FATIMAH AZ-ZAHRA", PRODI: "S1 PAI", KELAS: "Akhwat" }
+  ];
+  exportToExcel(sample, "Template Mahasantri", "Template_Import_Mahasantri");
+}
+
+function handleImportExcelStudents(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const defProdi = document.getElementById("imp-default-prodi").value;
+  const defKelas = document.getElementById("imp-default-kelas").value;
+
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    const data = new Uint8Array(evt.target.result);
+    const wb = XLSX.read(data, { type: "array" });
+    const ws = wb.Sheets[wb.SheetNames[0]];
+    const rows = XLSX.utils.sheet_to_json(ws, { defval: "" });
+
+    let added = 0;
+    let curProdi = defProdi;
+    let curKelas = defKelas;
+
+    rows.forEach(r => {
+      const keys = Object.keys(r);
+      let nim = "", nama = "", prodi = "", kelas = "";
+      keys.forEach(k => {
+        const ku = k.toUpperCase().trim();
+        const val = String(r[k]).trim();
+        if (ku.includes("NIM")) nim = val;
+        else if (ku.includes("NAMA")) nama = val;
+        else if (ku.includes("PRODI")) prodi = val;
+        else if (ku.includes("KELAS")) kelas = val;
+      });
+
+      if (prodi.toUpperCase().includes("HES")) curProdi = "S1 HES";
+      else if (prodi.toUpperCase().includes("PAI")) curProdi = "S1 PAI";
+      if (kelas.toLowerCase().includes("akhwat")) curKelas = "Akhwat";
+      else if (kelas.toLowerCase().includes("ikhwan")) curKelas = "Ikhwan";
+
+      if (nim && nama && nim.toUpperCase() !== "NIM" && !state.students.some(s => s.nim === nim)) {
+        state.students.push({ nim, nama, prodi: curProdi, kelas: curKelas });
+        added++;
+      }
+    });
+
+    saveState();
+    showToast(`Berhasil mengimpor ${added} data mahasantri baru dari Excel!`);
+    renderAdminMahasiswa(document.getElementById("main-content"));
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+// --- 3D: MANAJEMEN PRODI ---
+function renderAdminProdi(el) {
+  el.innerHTML = `
+    <div class="card" style="max-width:650px;">
+      <div class="card-header"><div class="card-title">3D. Tambah Program Studi (Prodi)</div></div>
+      <form onsubmit="addProdi(event)" class="flex gap-2 flex-wrap">
+        <input type="text" id="prodi-kode" class="form-control" style="width:140px;" placeholder="Kode (S1KPI)" required>
+        <input type="text" id="prodi-nama" class="form-control" style="flex:1; min-width:220px;" placeholder="Nama Program Studi..." required>
+        <button type="submit" class="btn btn-primary">+ Tambah Prodi</button>
+      </form>
+    </div>
+
+    <div class="card" style="max-width:650px;">
+      <div class="card-header"><div class="card-title">Daftar Program Studi Aktif</div></div>
+      <div class="table-responsive">
+        <table>
+          <thead><tr><th>No</th><th>Kode Prodi</th><th>Nama Program Studi</th><th>Aksi</th></tr></thead>
+          <tbody>
+            ${state.prodiList.map((p, i) => `
+              <tr>
+                <td>${i + 1}</td>
+                <td><span class="badge badge-green">${p.kode}</span></td>
+                <td class="font-bold">${p.nama}</td>
+                <td><button class="btn btn-danger btn-sm" onclick="deleteProdi('${p.id}')">Hapus</button></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function addProdi(e) {
+  e.preventDefault();
+  state.prodiList.push({
+    id: "P-" + Date.now(),
+    kode: document.getElementById("prodi-kode").value.trim(),
+    nama: document.getElementById("prodi-nama").value.trim()
+  });
+  saveState();
+  showToast("Program Studi berhasil ditambahkan!");
+  renderAdminProdi(document.getElementById("main-content"));
+}
+
+function deleteProdi(id) {
+  state.prodiList = state.prodiList.filter(p => p.id !== id);
+  saveState();
+  showToast("Program Studi dihapus.");
+  renderAdminProdi(document.getElementById("main-content"));
+}
+
+// --- 3I: INPUT KRITERIA PENILAIAN ---
+function renderAdminKriteria(el) {
+  const c = state.gradeCriteria;
+  el.innerHTML = `
+    <div class="card">
+      <div class="card-header"><div class="card-title">3I. Pengaturan Bobot Komponen & Skala Konversi Nilai</div></div>
+      <form onsubmit="saveGradeCriteria(event)">
+        <div class="grid-4" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1rem;">
+          <div class="form-group">
+            <label class="form-label">Bobot Kehadiran (%)</label>
+            <input type="number" id="krit-h" class="form-control" value="${c.bobotKehadiran}" min="0" max="100" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bobot Tugas (%)</label>
+            <input type="number" id="krit-t" class="form-control" value="${c.bobotTugas}" min="0" max="100" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bobot UTS (%)</label>
+            <input type="number" id="krit-m" class="form-control" value="${c.bobotUTS}" min="0" max="100" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bobot UAS (%)</label>
+            <input type="number" id="krit-f" class="form-control" value="${c.bobotUAS}" min="0" max="100" required>
+          </div>
+        </div>
+
+        <h4 class="font-bold text-sm mt-2 mb-2">Tabel Rentang Konversi Nilai Huruf</h4>
+        <div class="table-responsive mb-4">
+          <table>
+            <thead><tr><th>Huruf</th><th>Batas Bawah (Min)</th><th>Batas Atas (Max)</th><th>Bobot Mutu</th><th>Predikat</th></tr></thead>
+            <tbody>
+              ${c.scales.map((s, idx) => `
+                <tr>
+                  <td class="font-bold">${s.huruf}</td>
+                  <td><input type="number" step="0.01" class="form-control sc-min" data-idx="${idx}" value="${s.min}" style="width:100px;"></td>
+                  <td><input type="number" step="0.01" class="form-control sc-max" data-idx="${idx}" value="${s.max}" style="width:100px;"></td>
+                  <td><input type="number" step="0.01" class="form-control sc-bobot" data-idx="${idx}" value="${s.bobot}" style="width:90px;"></td>
+                  <td><input type="text" class="form-control sc-pred" data-idx="${idx}" value="${s.predikat}"></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+        <button type="submit" class="btn btn-primary">💾 Simpan Kriteria Penilaian</button>
+      </form>
+    </div>
+  `;
+}
+
+function saveGradeCriteria(e) {
+  e.preventDefault();
+  const h = Number(document.getElementById("krit-h").value);
+  const t = Number(document.getElementById("krit-t").value);
+  const m = Number(document.getElementById("krit-m").value);
+  const f = Number(document.getElementById("krit-f").value);
+  if (h + t + m + f !== 100) {
+    showToast(`Total bobot harus 100%! Saat ini total: ${h + t + m + f}%`);
+    return;
+  }
+  state.gradeCriteria.bobotKehadiran = h;
+  state.gradeCriteria.bobotTugas = t;
+  state.gradeCriteria.bobotUTS = m;
+  state.gradeCriteria.bobotUAS = f;
+
+  document.querySelectorAll(".sc-min").forEach(inp => {
+    const i = Number(inp.dataset.idx);
+    state.gradeCriteria.scales[i].min = Number(inp.value);
+  });
+  document.querySelectorAll(".sc-max").forEach(inp => {
+    const i = Number(inp.dataset.idx);
+    state.gradeCriteria.scales[i].max = Number(inp.value);
+  });
+  document.querySelectorAll(".sc-bobot").forEach(inp => {
+    const i = Number(inp.dataset.idx);
+    state.gradeCriteria.scales[i].bobot = Number(inp.value);
+  });
+  document.querySelectorAll(".sc-pred").forEach(inp => {
+    const i = Number(inp.dataset.idx);
+    state.gradeCriteria.scales[i].predikat = inp.value;
+  });
+
+  saveState();
+  showToast("Kriteria penilaian berhasil diperbarui!");
+}
+
+// --- 3E: PENGATURAN KOP & LOGO MA'HAD ---
+function renderAdminKop(el) {
+  const s = state.settings;
+  el.innerHTML = `
+    <div class="card" style="max-width:780px;">
+      <div class="card-header"><div class="card-title">3E. Pengaturan Kop Surat & Logo Ma'had Aly</div></div>
+      <form onsubmit="saveKopSettings(event)">
+        <div class="flex items-center gap-4 mb-4">
+          <div style="width:90px; height:90px; border:2px solid var(--border); border-radius:12px; padding:6px; display:flex; align-items:center; justify-content:center; background:#fff;">
+            <img id="kop-logo-preview" src="${s.logo}" style="max-width:100%; max-height:100%; object-fit:contain;">
+          </div>
+          <div style="flex:1;">
+            <label class="form-label">Upload Logo Baru Ma'had Aly (PNG / JPG / SVG)</label>
+            <input type="file" accept="image/*" class="form-control" onchange="handleLogoUpload(event)">
+            <div class="text-xs text-muted mt-1">Logo ini akan tampil di halaman Login, Sidebar, dan Kop Surat saat mencetak dokumen.</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Nama Institusi (Baris Utama Kop)</label>
+          <input type="text" id="kop-name" class="form-control" value="${s.instName}" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Sub-Judul Institusi</label>
+          <input type="text" id="kop-sub" class="form-control" value="${s.instSub}" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Alamat Lengkap</label>
+          <input type="text" id="kop-addr" class="form-control" value="${s.instAddress}" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Kontak / Website / Email</label>
+          <input type="text" id="kop-contact" class="form-control" value="${s.instContact}">
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Tahun Pelajaran Aktif</label>
+            <input type="text" id="kop-tp" class="form-control" value="${s.tahunPelajaran}" placeholder="2026/2027" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Semester Aktif</label>
+            <select id="kop-sem" class="form-control">
+              <option value="Ganjil" ${s.semester === 'Ganjil' ? 'selected' : ''}>Ganjil</option>
+              <option value="Genap" ${s.semester === 'Genap' ? 'selected' : ''}>Genap</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">💾 Simpan Pengaturan Kop & Logo</button>
+      </form>
+    </div>
+  `;
+}
+
+function handleLogoUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    state.settings.logo = evt.target.result;
+    document.getElementById("kop-logo-preview").src = evt.target.result;
+    renderBranding();
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveKopSettings(e) {
+  e.preventDefault();
+  state.settings.instName = document.getElementById("kop-name").value.trim();
+  state.settings.instSub = document.getElementById("kop-sub").value.trim();
+  state.settings.instAddress = document.getElementById("kop-addr").value.trim();
+  state.settings.instContact = document.getElementById("kop-contact").value.trim();
+  state.settings.tahunPelajaran = document.getElementById("kop-tp").value.trim();
+  state.settings.semester = document.getElementById("kop-sem").value;
+  state.settings.tahunAkademik = `${state.settings.tahunPelajaran} - ${state.settings.semester}`;
+  saveState();
+  renderBranding();
+  document.getElementById("page-subtitle").textContent = "Kustomisasi identitas kop resmi untuk cetak PDF/Print • TA " + state.settings.tahunAkademik;
+  showToast("Kop surat, logo, dan periode akademik berhasil diperbarui!");
+}
+
+// --- UBAH PASSWORD & AKUN ADMIN ---
+function renderAdminAkunPassword(el) {
+  el.innerHTML = `
+    <div class="card" style="max-width:560px;">
+      <div class="card-header">
+        <div class="card-title">🔐 Pengaturan Akun & Ubah Password Admin</div>
+      </div>
+      <form onsubmit="saveAdminAccountSettings(event)">
+        <div class="form-group">
+          <label class="form-label">Nama Tampilan Administrator</label>
+          <input type="text" id="adm-cfg-nama" class="form-control" value="${state.admin.nama}" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Username Login Admin</label>
+          <input type="text" id="adm-cfg-user" class="form-control" value="${state.admin.username}" required>
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border); margin:1.1rem 0;">
+        <div class="form-group">
+          <label class="form-label">Password Admin Saat Ini (Verifikasi)</label>
+          <input type="password" id="adm-cfg-oldpass" class="form-control" placeholder="Masukkan password admin saat ini..." required>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Password Baru</label>
+            <input type="password" id="adm-cfg-newpass" class="form-control" placeholder="Kosongkan jika tidak diubah">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Konfirmasi Password Baru</label>
+            <input type="password" id="adm-cfg-confpass" class="form-control" placeholder="Ulangi password baru">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">💾 Simpan Perubahan Akun Admin</button>
+      </form>
+    </div>
+  `;
+}
+
+function saveAdminAccountSettings(e) {
+  e.preventDefault();
+  const nama = document.getElementById("adm-cfg-nama").value.trim();
+  const username = document.getElementById("adm-cfg-user").value.trim();
+  const oldPass = document.getElementById("adm-cfg-oldpass").value;
+  const newPass = document.getElementById("adm-cfg-newpass").value;
+  const confPass = document.getElementById("adm-cfg-confpass").value;
+
+  if (oldPass !== state.admin.password) {
+    showToast("Gagal: Password admin saat ini tidak sesuai!");
+    return;
+  }
+  if (newPass || confPass) {
+    if (newPass.length < 4) {
+      showToast("Password baru minimal 4 karakter!");
+      return;
+    }
+    if (newPass !== confPass) {
+      showToast("Konfirmasi password baru tidak cocok!");
+      return;
+    }
+    state.admin.password = newPass;
+  }
+
+  state.admin.nama = nama;
+  state.admin.username = username;
+  currentUser.data = state.admin;
+  document.getElementById("sidebar-user-name").textContent = state.admin.nama;
+  saveState();
+
+  document.getElementById("adm-cfg-oldpass").value = "";
+  document.getElementById("adm-cfg-newpass").value = "";
+  document.getElementById("adm-cfg-confpass").value = "";
+  showToast("Akun dan password Admin berhasil diperbarui!");
+}
+
+
+// --- PENGATURAN SEMESTER, TAHUN PELAJARAN, UNDUH SELURUH DATA & PEMBERSIHAN SEMESTER ---
+function renderAdminSemester(el) {
+  const s = state.settings;
+  const totalAbs = state.attendanceRecords.length;
+  const totalJur = state.journals.length;
+  const totalGrd = state.grades.length;
+
+  el.innerHTML = `
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🗓️ Pengaturan Semester & Tahun Pelajaran</div>
+        </div>
+        <form onsubmit="saveSemesterPeriod(event)">
+          <div class="form-group">
+            <label class="form-label">Tahun Pelajaran</label>
+            <input type="text" id="set-tahun-pelajaran" class="form-control" value="${s.tahunPelajaran}" placeholder="Contoh: 2026/2027" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Semester Aktif</label>
+            <select id="set-semester" class="form-control" required>
+              <option value="Ganjil" ${s.semester === 'Ganjil' ? 'selected' : ''}>Ganjil</option>
+              <option value="Genap" ${s.semester === 'Genap' ? 'selected' : ''}>Genap</option>
+            </select>
+          </div>
+          <div style="background:var(--primary-light); padding:0.75rem; border-radius:8px; font-size:0.8rem; color:var(--primary-dark); margin-bottom:1rem;">
+            Periode Aktif Saat Ini: <b>TA ${s.tahunPelajaran} - Semester ${s.semester}</b>
+          </div>
+          <button type="submit" class="btn btn-primary">💾 Simpan Semester & Tahun Pelajaran</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📦 Unduh Seluruh Data (Arsip Akhir Semester)</div>
+        </div>
+        <p class="text-xs text-muted mb-3">
+          Unduh seluruh rekapan data semester ini sebelum melakukan pembersihan data agar arsip akademik tetap tersimpan aman di perangkat / Google Drive Anda.
+        </p>
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:0.85rem; margin-bottom:1rem; font-size:0.82rem;">
+          <div>• Rekaman Pertemuan Absensi: <b>${totalAbs} Pertemuan</b></div>
+          <div>• Catatan Jurnal Mengajar: <b>${totalJur} Jurnal</b></div>
+          <div>• Data Nilai Mahasantri: <b>${totalGrd} Entri Nilai</b></div>
+          <div>• Data Master Tersimpan: <b>${state.dosens.length} Dosen, ${state.matkuls.length} MK, ${state.students.length} Mahasantri</b></div>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button type="button" class="btn btn-success" onclick="downloadAllSystemDataExcel()">
+            📥 Unduh Seluruh Data (Excel Multi-Sheet)
+          </button>
+          <button type="button" class="btn btn-info" onclick="downloadAllSystemBackupJson()">
+            💾 Unduh File Cadangan (.JSON)
+          </button>
+        </div>
+
+        <hr style="border:none; border-top:1px dashed var(--border); margin:1rem 0;">
+
+        <div class="font-bold text-sm mb-2" style="color:var(--primary-dark);">♻️ Pulihkan / Import Arsip Penuh (.JSON atau .XLSX)</div>
+        <p class="text-xs text-muted mb-2">
+          Pilih file cadangan <b>.json</b> (pemulihan penuh 100%) atau file arsip <b>.xlsx</b> hasil unduhan sistem untuk mengembalikan data.
+        </p>
+        <div class="flex gap-2 items-center flex-wrap">
+          <input type="file" id="import-full-archive-file" accept=".json,.xlsx,.xls" class="form-control" style="flex:1; min-width:200px;">
+          <button type="button" class="btn btn-accent" onclick="handleImportFullArchive()">
+            📤 Import & Pulihkan Arsip
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-left: 5px solid var(--danger);">
+      <div class="card-header">
+        <div class="card-title" style="color:var(--danger);">🧹 Pembersihan Data Akhir Semester (Reset Transaksi Semester)</div>
+      </div>
+      <div class="grid-2 mb-3">
+        <div style="background:var(--danger-light); padding:0.9rem; border-radius:8px; font-size:0.82rem;">
+          <div class="font-bold mb-1" style="color:var(--danger);">Data yang AKAN DIHAPUS (Dibersihkan):</div>
+          <ul style="padding-left:1.2rem; line-height:1.6;">
+            <li>Seluruh riwayat <b>Absensi Pertemuan</b> mahasantri</li>
+            <li>Seluruh riwayat <b>Jurnal Mengajar</b> dosen</li>
+            <li>Seluruh data <b>Input & Rekap Nilai</b> semester berjalan</li>
+          </ul>
+        </div>
+        <div style="background:var(--primary-light); padding:0.9rem; border-radius:8px; font-size:0.82rem;">
+          <div class="font-bold mb-1" style="color:var(--primary-dark);">Data Berulang yang TETAP DIPERTAHANKAN:</div>
+          <ul style="padding-left:1.2rem; line-height:1.6;">
+            <li><b>Logo, Kop Surat, & Identitas Ma'had Aly</b></li>
+            <li><b>Data Program Studi, Akun Dosen, & Mata Kuliah</b></li>
+            <li><b>Data Mahasantri, Kriteria Nilai, & Password Admin</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <form onsubmit="handleResetSemesterData(event)" style="max-width:520px;">
+        <div class="form-group">
+          <label style="display:flex; align-items:flex-start; gap:0.5rem; font-size:0.83rem; cursor:pointer;">
+            <input type="checkbox" id="chk-confirm-backup" required style="margin-top:3px;">
+            <span>Saya sudah mengunduh arsip seluruh data semester ini (Excel/JSON) dan siap membersihkan data transaksi untuk memulai semester baru.</span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Masukkan Password Admin untuk Konfirmasi Pembersihan</label>
+          <input type="password" id="reset-sem-pass" class="form-control" placeholder="Password Admin..." required>
+        </div>
+        <button type="submit" class="btn btn-danger">🗑️ Bersihkan Data Semester Sekarang</button>
+      </form>
+    </div>
+  `;
+}
+
+function saveSemesterPeriod(e) {
+  e.preventDefault();
+  const tp = document.getElementById("set-tahun-pelajaran").value.trim();
+  const sem = document.getElementById("set-semester").value;
+  state.settings.tahunPelajaran = tp;
+  state.settings.semester = sem;
+  state.settings.tahunAkademik = `${tp} - ${sem}`;
+  saveState();
+  document.getElementById("page-subtitle").textContent = "Atur Semester & Tahun Pelajaran, unduh seluruh arsip data, dan bersihkan data semester • TA " + state.settings.tahunAkademik;
+  showToast(`Periode aktif diperbarui ke TA ${tp} Semester ${sem}!`);
+  renderAdminSemester(document.getElementById("main-content"));
+}
+
+function downloadAllSystemDataExcel() {
+  const wb = XLSX.utils.book_new();
+  const tpSafe = state.settings.tahunPelajaran.replace(/[\/\\]/g, "-");
+  const semSafe = state.settings.semester;
+
+  // Sheet 1: Info Periode & Ringkasan
+  const infoRows = [{
+    "Institusi": state.settings.instName,
+    "Tahun Pelajaran": state.settings.tahunPelajaran,
+    "Semester": state.settings.semester,
+    "Tanggal Unduh": new Date().toLocaleString("id-ID"),
+    "Jumlah Dosen": state.dosens.length,
+    "Jumlah Mata Kuliah": state.matkuls.length,
+    "Jumlah Mahasantri": state.students.length,
+    "Total Pertemuan Absen": state.attendanceRecords.length,
+    "Total Jurnal Mengajar": state.journals.length,
+    "Total Entri Nilai": state.grades.length
+  }];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(infoRows), "Info_Periode");
+
+  // Sheet 2: Rekap Absensi Semua MK
+  let allAbsenRows = [];
+  state.matkuls.forEach(mk => {
+    allAbsenRows = allAbsenRows.concat(getAbsenExportRowsForMk(mk.id));
+  });
+  if (allAbsenRows.length === 0) allAbsenRows = [{ Keterangan: "Belum ada data absensi pada semester ini" }];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(allAbsenRows), "Rekap_Absensi");
+
+  // Sheet 3: Seluruh Jurnal Mengajar
+  let allJurnalRows = [];
+  state.matkuls.forEach(mk => {
+    allJurnalRows = allJurnalRows.concat(getJurnalExportRowsForMk(mk.id));
+  });
+  if (allJurnalRows.length === 0) allJurnalRows = [{ Keterangan: "Belum ada data jurnal pada semester ini" }];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(allJurnalRows), "Jurnal_Mengajar");
+
+  // Sheet 4: Seluruh Nilai Akhir
+  let allGradeRows = [];
+  state.matkuls.forEach(mk => {
+    allGradeRows = allGradeRows.concat(getGradeRowsForMk(mk.id));
+  });
+  if (allGradeRows.length === 0) allGradeRows = [{ Keterangan: "Belum ada data nilai pada semester ini" }];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(allGradeRows), "Rekap_Nilai");
+
+  // Sheet 5: Data Master Mahasantri
+  const mhsRows = state.students.map((s, i) => ({
+    No: i + 1, NIM: s.nim, "Nama Mahasantri": s.nama, Prodi: s.prodi, Kelas: s.kelas
+  }));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(mhsRows), "Master_Mahasantri");
+
+  // Sheet 6: Data Master Dosen & Mata Kuliah
+  const mkRows = state.matkuls.map((m, i) => {
+    const d = state.dosens.find(x => x.id === m.dosenId) || { nama: "-", nidn: "-" };
+    return {
+      No: i + 1, Kode: m.kode, "Mata Kuliah": m.nama, SKS: m.sks,
+      Prodi: m.prodi, Kelas: m.kelas, "Dosen Pengampu": d.nama, NIDN: d.nidn
+    };
+  });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(mkRows), "Master_MK_Dosen");
+
+  const fname = `Arsip_Lengkap_MahadAly_${tpSafe}_${semSafe}.xlsx`;
+  XLSX.writeFile(wb, fname);
+  showToast("Berhasil mengunduh seluruh arsip data: " + fname);
+}
+
+function downloadAllSystemBackupJson() {
+  const tpSafe = state.settings.tahunPelajaran.replace(/[\/\\]/g, "-");
+  const semSafe = state.settings.semester;
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `Backup_JSON_MahadAly_${tpSafe}_${semSafe}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("File cadangan JSON lengkap berhasil diunduh!");
+}
+
+
+function handleImportFullArchive() {
+  const inp = document.getElementById("import-full-archive-file");
+  const file = inp && inp.files && inp.files[0];
+  if (!file) {
+    showToast("Pilih file arsip (.json atau .xlsx) terlebih dahulu!");
+    return;
+  }
+
+  const fname = file.name.toLowerCase();
+  if (fname.endsWith(".json")) {
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      try {
+        const parsed = JSON.parse(evt.target.result);
+        if (!parsed || typeof parsed !== "object" || (!Array.isArray(parsed.students) && !Array.isArray(parsed.matkuls))) {
+          showToast("Format file JSON tidak dikenali sebagai arsip sistem Ma'had Aly!");
+          return;
+        }
+        state = {
+          ...DEFAULT_STATE,
+          ...parsed,
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
+          admin: { ...DEFAULT_STATE.admin, ...(parsed.admin || {}) },
+          gradeCriteria: { ...DEFAULT_STATE.gradeCriteria, ...(parsed.gradeCriteria || {}) }
+        };
+        if (state.settings.tahunPelajaran && state.settings.semester) {
+          state.settings.tahunAkademik = `${state.settings.tahunPelajaran} - ${state.settings.semester}`;
+        }
+        saveState();
+        renderBranding();
+        showToast("Arsip penuh (.JSON) berhasil dipulihkan!");
+        renderAdminSemester(document.getElementById("main-content"));
+      } catch (err) {
+        console.error(err);
+        showToast("Gagal membaca file JSON: pastikan file tidak rusak.");
+      }
+    };
+    reader.readAsText(file);
+  } else if (fname.endsWith(".xlsx") || fname.endsWith(".xls")) {
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      try {
+        const data = new Uint8Array(evt.target.result);
+        const wb = XLSX.read(data, { type: "array" });
+
+        // 1. Info_Periode
+        if (wb.SheetNames.includes("Info_Periode")) {
+          const infoRows = XLSX.utils.sheet_to_json(wb.Sheets["Info_Periode"], { defval: "" });
+          if (infoRows[0]) {
+            if (infoRows[0]["Institusi"]) state.settings.instName = String(infoRows[0]["Institusi"]);
+            if (infoRows[0]["Tahun Pelajaran"]) state.settings.tahunPelajaran = String(infoRows[0]["Tahun Pelajaran"]);
+            if (infoRows[0]["Semester"]) state.settings.semester = String(infoRows[0]["Semester"]);
+            state.settings.tahunAkademik = `${state.settings.tahunPelajaran} - ${state.settings.semester}`;
+          }
+        }
+
+        // 2. Master_Mahasantri
+        if (wb.SheetNames.includes("Master_Mahasantri")) {
+          const mhsRows = XLSX.utils.sheet_to_json(wb.Sheets["Master_Mahasantri"], { defval: "" });
+          const importedMhs = mhsRows
+            .filter(r => r["NIM"] && r["Nama Mahasantri"])
+            .map(r => ({
+              nim: String(r["NIM"]).trim(),
+              nama: String(r["Nama Mahasantri"]).trim(),
+              prodi: String(r["Prodi"] || "S1 PAI").trim(),
+              kelas: String(r["Kelas"] || "Ikhwan").trim()
+            }));
+          if (importedMhs.length > 0) state.students = importedMhs;
+        }
+
+        // 3. Master_MK_Dosen
+        if (wb.SheetNames.includes("Master_MK_Dosen")) {
+          const mkRows = XLSX.utils.sheet_to_json(wb.Sheets["Master_MK_Dosen"], { defval: "" });
+          const importedMks = [];
+          mkRows.forEach((r, idx) => {
+            if (!r["Mata Kuliah"]) return;
+            const dName = String(r["Dosen Pengampu"] || "").trim();
+            let dosenObj = state.dosens.find(d => d.nama.toLowerCase() === dName.toLowerCase());
+            if (!dosenObj && dName && dName !== "-") {
+              const uname = dName.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12) + (idx + 1);
+              dosenObj = {
+                id: "D-IMP-" + (idx + 1),
+                nama: dName,
+                nidn: String(r["NIDN"] || "-"),
+                username: uname,
+                password: "dosen123"
+              };
+              state.dosens.push(dosenObj);
+            }
+            importedMks.push({
+              id: "MK-IMP-" + (idx + 1),
+              kode: String(r["Kode"] || ("MK" + (idx + 1))).trim(),
+              nama: String(r["Mata Kuliah"]).trim(),
+              sks: Number(r["SKS"]) || 2,
+              dosenId: dosenObj ? dosenObj.id : (state.dosens[0] ? state.dosens[0].id : "D1"),
+              prodi: String(r["Prodi"] || "S1 PAI").trim(),
+              kelas: String(r["Kelas"] || "Ikhwan").trim()
+            });
+          });
+          if (importedMks.length > 0) state.matkuls = importedMks;
+        }
+
+        // 4. Jurnal_Mengajar
+        if (wb.SheetNames.includes("Jurnal_Mengajar")) {
+          const jurRows = XLSX.utils.sheet_to_json(wb.Sheets["Jurnal_Mengajar"], { defval: "" });
+          const importedJurs = [];
+          jurRows.forEach((r, idx) => {
+            if (!r["Mata Kuliah"] || !r["Materi Perkuliahan"]) return;
+            const mkObj = state.matkuls.find(m => m.nama.toLowerCase() === String(r["Mata Kuliah"]).trim().toLowerCase());
+            if (!mkObj) return;
+            importedJurs.push({
+              id: "JUR-IMP-" + Date.now() + "-" + idx,
+              dosenId: mkObj.dosenId,
+              mkId: mkObj.id,
+              prodi: String(r["Prodi"] || mkObj.prodi).trim(),
+              kelas: String(r["Kelas"] || mkObj.kelas).trim(),
+              pertemuan: Number(r["Pertemuan Ke"]) || (idx + 1),
+              tanggal: String(r["Tanggal"] || new Date().toISOString().slice(0, 10)).trim(),
+              materi: String(r["Materi Perkuliahan"]).trim(),
+              metode: String(r["Metode"] || "-").trim(),
+              catatan: String(r["Catatan"] || "").trim()
+            });
+          });
+          state.journals = importedJurs;
+        }
+
+        // 5. Rekap_Absensi (parse P1 (YYYY-MM-DD) columns)
+        if (wb.SheetNames.includes("Rekap_Absensi")) {
+          const absRows = XLSX.utils.sheet_to_json(wb.Sheets["Rekap_Absensi"], { defval: "" });
+          const pertMap = {}; // key: mkId + "::" + pertNum
+          absRows.forEach(r => {
+            const nim = String(r["NIM"] || "").trim();
+            if (!nim) return;
+            const mkName = String(r["Mata Kuliah"] || "").trim().toLowerCase();
+            const mkObj = state.matkuls.find(m => m.nama.toLowerCase() === mkName);
+            if (!mkObj) return;
+
+            Object.keys(r).forEach(col => {
+              const match = col.match(/^P(\d+)\s*\(([^)]+)\)$/);
+              if (match) {
+                const pNum = Number(match[1]);
+                const pDate = match[2].trim();
+                const stVal = String(r[col] || "").trim().toUpperCase();
+                if (["H", "I", "S", "A"].includes(stVal)) {
+                  const key = mkObj.id + "::" + pNum;
+                  if (!pertMap[key]) {
+                    pertMap[key] = {
+                      id: "ATT-IMP-" + mkObj.id + "-P" + pNum,
+                      mkId: mkObj.id,
+                      dosenId: mkObj.dosenId,
+                      prodi: mkObj.prodi,
+                      kelas: mkObj.kelas,
+                      pertemuan: pNum,
+                      tanggal: pDate,
+                      details: {}
+                    };
+                  }
+                  pertMap[key].details[nim] = stVal;
+                }
+              }
+            });
+          });
+          state.attendanceRecords = Object.values(pertMap);
+        }
+
+        // 6. Rekap_Nilai
+        if (wb.SheetNames.includes("Rekap_Nilai")) {
+          const grdRows = XLSX.utils.sheet_to_json(wb.Sheets["Rekap_Nilai"], { defval: "" });
+          const importedGrades = [];
+          grdRows.forEach((r, idx) => {
+            const nim = String(r["NIM"] || "").trim();
+            const mkName = String(r["Mata Kuliah"] || "").trim().toLowerCase();
+            if (!nim || !mkName) return;
+            const mkObj = state.matkuls.find(m => m.nama.toLowerCase() === mkName);
+            if (!mkObj) return;
+
+            const h = Number(String(r["Kehadiran (%)"] || 0).replace("%", "")) || 0;
+            const t = Number(r["Tugas"]) || 0;
+            const mVal = Number(r["UTS"]) || 0;
+            const fVal = Number(r["UAS"]) || 0;
+            const calc = calculateFinalGrade(h, t, mVal, fVal);
+
+            importedGrades.push({
+              id: "GRD-IMP-" + mkObj.id + "-" + nim + "-" + idx,
+              mkId: mkObj.id,
+              dosenId: mkObj.dosenId,
+              nim,
+              kehadiran: h,
+              tugas: t,
+              uts: mVal,
+              uas: fVal,
+              nilaiAkhir: Number(r["Nilai Akhir"]) || calc.angka,
+              huruf: String(r["Nilai Huruf"] || calc.huruf).trim(),
+              bobot: Number(r["Bobot"]) || calc.bobot,
+              predikat: String(r["Predikat"] || calc.predikat).trim()
+            });
+          });
+          state.grades = importedGrades;
+        }
+
+        saveState();
+        renderBranding();
+        showToast("Arsip lengkap (.XLSX) berhasil diimport dan dipulihkan!");
+        renderAdminSemester(document.getElementById("main-content"));
+      } catch (err) {
+        console.error(err);
+        showToast("Gagal memproses file Excel: pastikan format sesuai hasil unduhan sistem.");
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  } else {
+    showToast("Gunakan file berformat .json atau .xlsx.");
+  }
+}
+
+function handleResetSemesterData(e) {
+  e.preventDefault();
+  const pass = document.getElementById("reset-sem-pass").value;
+  if (pass !== state.admin.password) {
+    showToast("Gagal: Password Admin salah!");
+    return;
+  }
+
+  // Clear ONLY transactional semester data; preserve settings, logo, kop, prodi, dosens, matkuls, students, gradeCriteria, admin
+  state.attendanceRecords = [];
+  state.journals = [];
+  state.grades = [];
+  saveState();
+
+  showToast("Data absensi, jurnal, dan nilai semester berhasil dibersihkan! Data master & kop surat tetap aman.");
+  renderAdminSemester(document.getElementById("main-content"));
+}
+
+
+// ============================================================================
+// FIREBASE REALTIME DATABASE SYNC (PATH: lms_state)
+// ============================================================================
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDYTzEEJ_2hcNU7aUA8BG4_WW5CaEcVgSU",
+  authDomain: "sim-lms-mahad-aly.firebaseapp.com",
+  databaseURL: "https://sim-lms-mahad-aly-default-rtdb.asia-southeast1.firebasedatabase.app/",
+  projectId: "sim-lms-mahad-aly",
+  storageBucket: "sim-lms-mahad-aly.firebasestorage.app",
+  messagingSenderId: "1096197685295",
+  appId: "1:1096197685295:web:e89967b91b4747082fc6da"
+};
+
+let fbDb = null;
+let fbAuthReady = false;
+let fbSyncingFromCloud = false;
+
+function normalizeLoadedState(rawObj) {
+  const merged = { ...DEFAULT_STATE, ...(rawObj || {}) };
+  merged.settings = { ...DEFAULT_STATE.settings, ...((rawObj && rawObj.settings) || {}) };
+  merged.admin = { ...DEFAULT_STATE.admin, ...((rawObj && rawObj.admin) || {}) };
+  merged.gradeCriteria = { ...DEFAULT_STATE.gradeCriteria, ...((rawObj && rawObj.gradeCriteria) || {}) };
+  if (!merged.settings.tahunPelajaran && merged.settings.tahunAkademik) {
+    const parts = merged.settings.tahunAkademik.split("-").map(s => s.trim());
+    merged.settings.tahunPelajaran = parts[0] || "2026/2027";
+    merged.settings.semester = parts[1] || "Ganjil";
+  }
+  merged.settings.tahunAkademik = `${merged.settings.tahunPelajaran} - ${merged.settings.semester}`;
+  return merged;
+}
+
+function pushStateToFirebase() {
+  if (!fbDb || !fbAuthReady || fbSyncingFromCloud) return;
+  try {
+    fbDb.ref("lms_state").set(JSON.parse(JSON.stringify(state))).catch(err => {
+      console.error("Gagal menyimpan ke Firebase lms_state:", err);
+    });
+  } catch (err) {
+    console.error("Error serialisasi state ke Firebase:", err);
+  }
+}
+
+function initFirebaseAutoSync() {
+  if (!window.firebase || !FIREBASE_CONFIG.apiKey || FIREBASE_CONFIG.apiKey.startsWith("GANTI_")) {
+    console.warn("Konfigurasi Firebase belum diisi; berjalan menggunakan penyimpanan lokal.");
+    return;
+  }
+
+  if (!firebase.apps.length) {
+    firebase.initializeApp(FIREBASE_CONFIG);
+  }
+  const auth = firebase.auth();
+  fbDb = firebase.database();
+
+  auth.onAuthStateChanged(user => {
+    if (user) {
+      fbAuthReady = true;
+      fbDb.ref("lms_state").once("value").then(snap => {
+        const cloudData = snap.val();
+        if (cloudData && typeof cloudData === "object") {
+          fbSyncingFromCloud = true;
+          state = normalizeLoadedState(cloudData);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderBranding();
+          if (currentUser && currentPage) {
+            navigateTo(currentPage);
+          }
+          fbSyncingFromCloud = false;
+        } else {
+          pushStateToFirebase();
+        }
+      }).catch(err => {
+        console.error("Gagal mengambil data dari Firebase lms_state:", err);
+      });
+    }
+  });
+
+  auth.signInAnonymously().catch(err => {
+    console.error("Gagal login otomatis (Anonymous) ke Firebase:", err);
+  });
+}
+
+// Initialize on page load
+renderBranding();
+initFirebaseAutoSync();
+</script>
+</body>
+</html>
